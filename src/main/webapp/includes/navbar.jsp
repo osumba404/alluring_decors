@@ -35,3 +35,5 @@
         </ul>
     </nav>
 </header>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/motion.css">
+<script src="${pageContext.request.contextPath}/js/motion.js" defer></script>

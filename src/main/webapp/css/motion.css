@@ -1,0 +1,110 @@
+.hero-slide {
+    justify-content: flex-start;
+}
+
+.atelier-media {
+    overflow: hidden;
+}
+
+.atelier-media img,
+.domain-media img {
+    transition: transform 0.7s ease;
+}
+
+.atelier-card:hover .atelier-media img,
+.domain-feature:hover .domain-media img {
+    transform: scale(1.06);
+}
+
+.faq-icon {
+    transition: transform 0.35s ease;
+}
+
+@media (min-width: 960px) {
+    .services-grid .atelier-card:nth-child(even),
+    .portfolio-grid .atelier-card:nth-child(even) {
+        margin-top: 2.75rem;
+    }
+}
+
+html.motion .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--d, 0ms);
+}
+
+html.motion .domain-feature.reveal {
+    transform: translateX(-40px);
+}
+
+html.motion .domain-feature.flip.reveal {
+    transform: translateX(40px);
+}
+
+html.motion .reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+html.motion .atelier-card.is-in {
+    transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease;
+}
+
+html.motion .atelier-card.is-in:hover {
+    transform: translateY(-8px);
+}
+
+html.motion .hero-content.hero-enter .hero-subtitle,
+html.motion .hero-content.hero-enter .hero-title,
+html.motion .hero-content.hero-enter .hero-text,
+html.motion .hero-content.hero-enter .hero-buttons {
+    animation: heroRise 0.8s ease both;
+}
+
+html.motion .hero-content.hero-enter .hero-title { animation-delay: 0.12s; }
+html.motion .hero-content.hero-enter .hero-text { animation-delay: 0.24s; }
+html.motion .hero-content.hero-enter .hero-buttons { animation-delay: 0.36s; }
+
+html.motion .services-preview > h3::after,
+html.motion .projects-preview > h3::after,
+html.motion .project-section > h2::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin-top: 0.8rem;
+    background: #D4AF37;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s ease 0.15s;
+}
+
+html.motion .services-preview > h3.is-in::after,
+html.motion .projects-preview > h3.is-in::after,
+html.motion .project-section > h2.is-in::after {
+    transform: scaleX(1);
+}
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.motion .reveal,
+    html.motion .atelier-card.is-in:hover,
+    .atelier-media img,
+    .domain-media img {
+        transition: none;
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+}

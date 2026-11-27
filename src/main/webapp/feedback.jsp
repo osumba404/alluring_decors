@@ -58,18 +58,23 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 1.5rem;">
-                    <label for="type" style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: var(--primary); font-size: 0.9rem;">
+                    <label id="type-label" style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: var(--primary); font-size: 0.9rem;">
                         <i class="fas fa-tag" style="margin-right: 0.5rem; color: var(--accent);"></i> Feedback Type
                     </label>
-                    <select id="type" name="type" required 
-                            style="width: 100%; padding: 1.2rem 1.5rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; transition: all var(--transition-normal); background: var(--white);">
-                        <option value="">Select feedback type</option>
-                        <option value="general">💬 General Feedback</option>
-                        <option value="suggestion">💡 Suggestion</option>
-                        <option value="complaint">⚠️ Complaint</option>
-                        <option value="question">❓ Question</option>
-                        <option value="compliment">⭐ Compliment</option>
-                    </select>
+                    <div class="type-picker" id="typePicker">
+                        <input type="hidden" name="type" id="type" value="">
+                        <button type="button" class="type-picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="type-label">
+                            <span class="type-picker-label"><i class="fas fa-list"></i> Select feedback type</span>
+                            <i class="fas fa-chevron-down type-picker-caret"></i>
+                        </button>
+                        <ul class="type-picker-menu" role="listbox" hidden>
+                            <li role="option" data-value="general"><i class="fas fa-comment"></i> General Feedback</li>
+                            <li role="option" data-value="suggestion"><i class="fas fa-lightbulb"></i> Suggestion</li>
+                            <li role="option" data-value="complaint"><i class="fas fa-exclamation-triangle"></i> Complaint</li>
+                            <li role="option" data-value="question"><i class="fas fa-question-circle"></i> Question</li>
+                            <li role="option" data-value="compliment"><i class="fas fa-star"></i> Compliment</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 2rem;">
@@ -134,6 +139,48 @@
             transform: translateY(-5px);
             box-shadow: var(--shadow-xl);
         }
+
+        .type-picker { position: relative; }
+        .type-picker-btn {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0;
+            background: #fff;
+            color: #111;
+            font: inherit;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+        .type-picker-btn i { color: #D4AF37; margin-right: 0.6rem; }
+        .type-picker-caret { margin-right: 0 !important; }
+        .type-picker-menu {
+            position: absolute;
+            z-index: 20;
+            left: 0;
+            right: 0;
+            top: calc(100% + 4px);
+            margin: 0;
+            padding: 0.35rem 0;
+            list-style: none;
+            background: #fff;
+            border: 1px solid #111;
+        }
+        .type-picker-menu li {
+            padding: 0.85rem 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .type-picker-menu li i { color: #D4AF37; width: 1.1rem; }
+        .type-picker-menu li:hover,
+        .type-picker-menu li[aria-selected="true"] { background: #111; color: #fff; }
+        .type-picker.is-invalid .type-picker-btn { border-color: #8C2F2F; }
     </style>
 
     <script>
@@ -153,6 +200,46 @@
         }, observerOptions);
 
         document.addEventListener('DOMContentLoaded', () => {
+            const picker = document.getElementById('typePicker');
+            const field = document.getElementById('type');
+            const button = picker.querySelector('.type-picker-btn');
+            const menu = picker.querySelector('.type-picker-menu');
+            const label = picker.querySelector('.type-picker-label');
+
+            function closeMenu() {
+                menu.hidden = true;
+                button.setAttribute('aria-expanded', 'false');
+            }
+
+            button.addEventListener('click', () => {
+                const open = menu.hidden;
+                menu.hidden = !open;
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+
+            menu.querySelectorAll('[role="option"]').forEach(option => {
+                option.addEventListener('click', () => {
+                    field.value = option.dataset.value;
+                    label.innerHTML = option.innerHTML;
+                    menu.querySelectorAll('[aria-selected="true"]').forEach(item => item.removeAttribute('aria-selected'));
+                    option.setAttribute('aria-selected', 'true');
+                    picker.classList.remove('is-invalid');
+                    closeMenu();
+                });
+            });
+
+            document.addEventListener('click', event => {
+                if (!picker.contains(event.target)) closeMenu();
+            });
+
+            picker.closest('form').addEventListener('submit', event => {
+                if (!field.value) {
+                    event.preventDefault();
+                    picker.classList.add('is-invalid');
+                    button.focus();
+                }
+            });
+
             const animatedElements = document.querySelectorAll('.slide-up, .fade-in');
             animatedElements.forEach(el => {
                 el.style.opacity = '0';
