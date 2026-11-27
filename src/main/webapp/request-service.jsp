@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Request Service - Alluring Decors</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/fontawesome-fix.css">
     <link rel="stylesheet" href="css/style.css">
@@ -16,9 +16,9 @@
     <jsp:include page="includes/navbar.jsp" />
 
     <main>
-        <section class="hero-section" style="background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%); padding: 4rem 0; margin-bottom: 3rem;">
+        <section class="hero-section" style="background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); padding: 4rem 0; margin-bottom: 3rem;">
             <div class="container">
-                <div class="hero-content" style="text-align: center; color: #D4A017;">
+                <div class="hero-content" style="text-align: center; color: #D4AF37;">
                     <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Request Service</h1>
                     <p style="font-size: 1.2rem; opacity: 0.9;">Tell us about your project and we'll get back to you</p>
                 </div>

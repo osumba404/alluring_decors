@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alluring Decors - Transforming Spaces, Creating Dreams</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/style.css">
@@ -18,7 +18,7 @@
     <main>
         <section class="hero-carousel">
             <c:forEach var="hero" items="${heroes}" varStatus="status">
-                <div class="hero-slide ${status.index == 0 ? 'active' : ''}" style="background-image: <c:choose><c:when test='${hero.backgroundImage != null}'>url('${hero.backgroundImage}')</c:when><c:otherwise>linear-gradient(135deg, #164e31 0%, #295c19 100%)</c:otherwise></c:choose>">
+                <div class="hero-slide ${status.index == 0 ? 'active' : ''}" style="background-image: <c:choose><c:when test='${hero.backgroundImage != null}'>url('${hero.backgroundImage}')</c:when><c:otherwise>linear-gradient(135deg, #111111 0%, #1A1A1A 100%)</c:otherwise></c:choose>">
                     <div class="hero-content">
                         <c:if test="${hero.subtitle != null}">
                             <span class="hero-subtitle">${hero.subtitle}</span>

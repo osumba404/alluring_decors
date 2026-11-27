@@ -120,7 +120,7 @@
         .form-group select:focus, .form-group input[type="file"]:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
         
         .form-group label i {

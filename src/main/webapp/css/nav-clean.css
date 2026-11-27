@@ -1,6 +1,6 @@
 /* Clean Navigation Bar */
 .navbar {
-    background: #164e31 !important;
+    background: #111111 !important;
     padding: 1rem 2rem !important;
 }
 
@@ -16,7 +16,7 @@
 }
 
 .nav-menu a:hover {
-    color: #D4A017 !important;
+    color: #D4AF37 !important;
     background: transparent !important;
 }
 
@@ -27,11 +27,11 @@
     left: 1.5rem !important;
     right: 1.5rem !important;
     height: 2px !important;
-    background: #D4A017 !important;
+    background: #D4AF37 !important;
 }
 
 .nav-menu a.active {
-    color: #D4A017 !important;
+    color: #D4AF37 !important;
 }
 
 .nav-menu a.active::after {
@@ -41,5 +41,5 @@
     left: 1.5rem !important;
     right: 1.5rem !important;
     height: 2px !important;
-    background: #D4A017 !important;
+    background: #D4AF37 !important;
 }

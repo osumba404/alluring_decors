@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services - Alluring Decors</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/fontawesome-fix.css">
     <link rel="stylesheet" href="css/style.css">
@@ -27,7 +27,7 @@
 
         <section class="services-domains" style="padding: 4rem 2rem;">
             <div class="container">
-                <h3 style="text-align: center; color: #164e31; margin-bottom: 2rem; font-size: 2rem;">Our Service Domains</h3>
+                <h3 style="text-align: center; color: #111111; margin-bottom: 2rem; font-size: 2rem;">Our Service Domains</h3>
                 
                 <div class="search-container" style="text-align: center; margin-bottom: 3rem;">
                     <input type="text" id="domainSearch" placeholder="Search domains..." 
@@ -71,9 +71,9 @@
                 </c:forEach>
                 
                 <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 12px;">
-                    <h4 style="color: #164e31; margin-bottom: 1rem;">Multiple Domain Services</h4>
+                    <h4 style="color: #111111; margin-bottom: 1rem;">Multiple Domain Services</h4>
                     <p style="color: #666; margin-bottom: 2rem;">You can opt for more than one domain for comprehensive service coverage</p>
-                    <a href="${pageContext.request.contextPath}/login.jsp" style="background: #164e31; color: #D4A017; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 600;">View My Service Requests</a>
+                    <a href="${pageContext.request.contextPath}/login.jsp" style="background: #111111; color: #D4AF37; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 600;">View My Service Requests</a>
                 </div>
             </div>
         </section>
@@ -131,7 +131,7 @@
             
             #domainSearch:focus {
                 border-color: var(--accent);
-                box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+                box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
             }
             
             /* Ensure FontAwesome icons display */

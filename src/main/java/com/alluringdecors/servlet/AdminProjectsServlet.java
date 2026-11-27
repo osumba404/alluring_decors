@@ -78,7 +78,7 @@ public class AdminProjectsServlet extends HttpServlet {
             
             // Upcoming Projects
             response.getWriter().println(
-                "<h3 style='color: #164e31; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-clock'></i> Upcoming Projects</h3>" +
+                "<h3 style='color: #111111; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-clock'></i> Upcoming Projects</h3>" +
                 "<table class='admin-table' style='margin-bottom: 3rem;'><thead><tr><th>Thumbnail</th><th>Title</th><th>Client</th><th>Location</th><th>Start Date</th><th>Actions</th></tr></thead><tbody>"
             );
             if (upcomingProjects.isEmpty()) {
@@ -102,7 +102,7 @@ public class AdminProjectsServlet extends HttpServlet {
             
             // Ongoing Projects
             response.getWriter().println(
-                "<h3 style='color: #164e31; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-tasks'></i> Ongoing Projects</h3>" +
+                "<h3 style='color: #111111; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-tasks'></i> Ongoing Projects</h3>" +
                 "<table class='admin-table' style='margin-bottom: 3rem;'><thead><tr><th>Thumbnail</th><th>Title</th><th>Client</th><th>Location</th><th>Start Date</th><th>Actions</th></tr></thead><tbody>"
             );
             if (ongoingProjects.isEmpty()) {
@@ -126,7 +126,7 @@ public class AdminProjectsServlet extends HttpServlet {
             
             // Accomplished Projects
             response.getWriter().println(
-                "<h3 style='color: #164e31; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-check-circle'></i> Accomplished Projects</h3>" +
+                "<h3 style='color: #111111; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-check-circle'></i> Accomplished Projects</h3>" +
                 "<table class='admin-table'><thead><tr><th>Thumbnail</th><th>Title</th><th>Client</th><th>Location</th><th>Start Date</th><th>Actions</th></tr></thead><tbody>"
             );
             if (accomplishedProjects.isEmpty()) {

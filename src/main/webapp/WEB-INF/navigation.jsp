@@ -5,7 +5,7 @@
 <header>
     <nav class="navbar">
         <div class="nav-brand">
-            <h1><a href="home">Alluring <span style="color: #D4A017;">Decors</span></a></h1>
+            <h1><a href="home">Alluring <span style="color: #D4AF37;">Decors</span></a></h1>
         </div>
         <ul class="nav-menu">
             <li><a href="home">Home</a></li>

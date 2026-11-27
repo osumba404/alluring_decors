@@ -118,7 +118,7 @@
         
         #serviceSearch:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
         
         /* Ensure FontAwesome icons display */

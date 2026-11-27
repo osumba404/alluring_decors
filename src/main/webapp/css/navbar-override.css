@@ -1,6 +1,6 @@
 /* Navbar Override */
 .navbar {
-    background: #164e31 !important;
+    background: #111111 !important;
     padding: 1rem 2rem !important;
     display: flex !important;
     justify-content: space-between !important;
@@ -41,7 +41,7 @@
 }
 
 .nav-menu a:hover {
-    color: #D4A017 !important;
+    color: #D4AF37 !important;
     background: transparent !important;
 }
 
@@ -52,5 +52,5 @@
     left: 1.5rem;
     right: 1.5rem;
     height: 2px;
-    background: #D4A017;
+    background: #D4AF37;
 }

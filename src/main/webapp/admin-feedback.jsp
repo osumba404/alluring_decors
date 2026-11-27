@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>View Feedback - Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../css/fontawesome-fix.css">
     <link rel="stylesheet" href="../css/style.css">
@@ -124,7 +124,7 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background: rgba(22, 78, 49, 0.8);
+            background: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(5px);
         }
         
@@ -135,15 +135,15 @@
             border-radius: 20px;
             width: 90%;
             max-width: 600px;
-            box-shadow: 0 25px 50px rgba(22, 78, 49, 0.3);
-            border: 3px solid #D4A017;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border: 3px solid #D4AF37;
         }
         
         .modal-header {
-            background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%);
-            color: #D4A017;
+            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            color: #D4AF37;
             padding: 25px 30px;
-            border-bottom: 3px solid #D4A017;
+            border-bottom: 3px solid #D4AF37;
             position: relative;
         }
         
@@ -158,7 +158,7 @@
             right: 20px;
             top: 50%;
             transform: translateY(-50%);
-            color: #D4A017;
+            color: #D4AF37;
             font-size: 32px;
             font-weight: bold;
             cursor: pointer;
@@ -169,12 +169,12 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: rgba(212, 160, 23, 0.1);
+            background: rgba(212, 175, 55, 0.1);
         }
         
         .close:hover {
-            background: #D4A017;
-            color: #164e31;
+            background: #D4AF37;
+            color: #111111;
             transform: translateY(-50%) rotate(90deg);
         }
         
@@ -190,7 +190,7 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
-            color: #164e31;
+            color: #111111;
         }
         
         .form-group input, .form-group textarea {
@@ -219,8 +219,8 @@
         }
         
         .action-btn.view {
-            background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%);
-            color: #D4A017;
+            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            color: #D4AF37;
         }
         
         .action-btn.delete {
@@ -244,8 +244,8 @@
         }
         
         .admin-table th {
-            background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%);
-            color: #D4A017;
+            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            color: #D4AF37;
             padding: 18px 15px;
             text-align: left;
             font-weight: 600;
@@ -260,7 +260,7 @@
         }
         
         .admin-table tr:hover {
-            background: rgba(212, 160, 23, 0.05);
+            background: rgba(212, 175, 55, 0.05);
         }
     </style>
 </body>

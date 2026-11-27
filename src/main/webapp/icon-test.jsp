@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Icon Test</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/fontawesome-fix.css">
     <style>
@@ -12,7 +12,7 @@
             font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "Font Awesome 6 Brands" !important;
             font-weight: 900 !important;
         }
-        body { padding: 2rem; font-family: Inter, sans-serif; }
+        body { padding: 2rem; font-family: 'Merriweather', Georgia, serif; }
         .icon-test { margin: 1rem 0; font-size: 1.5rem; }
     </style>
 </head>

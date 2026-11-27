@@ -130,8 +130,8 @@
 .fa-3x { font-size: 3em !important; }
 
 /* Icon colors */
-.icon-primary { color: var(--primary, #164e31) !important; }
-.icon-accent { color: var(--accent, #D4A017) !important; }
+.icon-primary { color: var(--primary, #111111) !important; }
+.icon-accent { color: var(--accent, #D4AF37) !important; }
 .icon-success { color: #28a745 !important; }
 .icon-warning { color: #ffc107 !important; }
 .icon-danger { color: #dc3545 !important; }

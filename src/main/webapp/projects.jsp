@@ -16,7 +16,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - Alluring Decors</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/style.css">
@@ -51,8 +51,8 @@
         <!-- Ongoing Projects -->
         <section class="project-section" data-category="ongoing" style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
             <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: #164e31; margin-bottom: 1rem; font-size: 2.5rem;">
-                    <i class="fas fa-hammer" style="color: #D4A017;"></i>
+                <h2 style="color: #111111; margin-bottom: 1rem; font-size: 2.5rem;">
+                    <i class="fas fa-hammer" style="color: #D4AF37;"></i>
                     Ongoing Projects
                 </h2>
                 <p style="color: #666;">Projects currently in progress</p>
@@ -68,24 +68,24 @@
                                         <img src="${project.thumbnailUrl}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
                                     </c:when>
                                     <c:otherwise>
-                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%); display: flex; align-items: center; justify-content: center; color: #D4A017; font-size: 4rem;">
+                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 4rem;">
                                             <i class="fas fa-building"></i>
                                         </div>
                                     </c:otherwise>
                                 </c:choose>
                             </div>
                             <div class="project-content" style="flex: 1; padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
-                                <h4 style="color: #164e31; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
+                                <h4 style="color: #111111; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
                                 <p style="color: #666; font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">${project.shortDescription}</p>
                                 <div style="margin-bottom: 1.5rem;">
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #164e31;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #164e31;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
                                     <c:if test="${project.startDate != null}">
-                                        <p><strong style="color: #164e31;">Started:</strong> <span style="color: #666;">${project.startDate}</span></p>
+                                        <p><strong style="color: #111111;">Started:</strong> <span style="color: #666;">${project.startDate}</span></p>
                                     </c:if>
                                 </div>
                                 <div style="display: flex; gap: 1rem;">
-                                    <button style="background: linear-gradient(135deg, #D4A017 0%, #f4c430 100%); color: #164e31; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
+                                    <button style="background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); color: #111111; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
                                     <span style="background: #fff3cd; color: #856404; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600;">In Progress</span>
                                 </div>
                             </div>
@@ -94,8 +94,8 @@
                 </c:when>
                 <c:otherwise>
                     <div style="text-align: center; padding: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
-                        <i class="fas fa-tools" style="font-size: 4rem; color: #D4A017; margin-bottom: 1rem;"></i>
-                        <h4 style="color: #164e31; margin-bottom: 1rem;">No Ongoing Projects</h4>
+                        <i class="fas fa-tools" style="font-size: 4rem; color: #D4AF37; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #111111; margin-bottom: 1rem;">No Ongoing Projects</h4>
                         <p style="color: #666;">We currently have no ongoing projects. Check back soon for updates!</p>
                     </div>
                 </c:otherwise>
@@ -105,7 +105,7 @@
         <!-- Accomplished Projects -->
         <section class="project-section" data-category="accomplished" style="padding: 2rem 5%; max-width: 1200px; margin: 2rem auto;">
             <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: #164e31; margin-bottom: 1rem; font-size: 2.5rem;">
+                <h2 style="color: #111111; margin-bottom: 1rem; font-size: 2.5rem;">
                     <i class="fas fa-check-circle" style="color: #28a745;"></i>
                     Completed Projects
                 </h2>
@@ -122,24 +122,24 @@
                                         <img src="${project.thumbnailUrl}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
                                     </c:when>
                                     <c:otherwise>
-                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #164e31 0%, #1a5a38 100%); display: flex; align-items: center; justify-content: center; color: #D4A017; font-size: 4rem;">
+                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 4rem;">
                                             <i class="fas fa-building"></i>
                                         </div>
                                     </c:otherwise>
                                 </c:choose>
                             </div>
                             <div class="project-content" style="flex: 1; padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
-                                <h4 style="color: #164e31; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
+                                <h4 style="color: #111111; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
                                 <p style="color: #666; font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">${project.shortDescription}</p>
                                 <div style="margin-bottom: 1.5rem;">
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #164e31;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #164e31;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
                                     <c:if test="${project.startDate != null}">
-                                        <p><strong style="color: #164e31;">Completed:</strong> <span style="color: #666;">${project.startDate}</span></p>
+                                        <p><strong style="color: #111111;">Completed:</strong> <span style="color: #666;">${project.startDate}</span></p>
                                     </c:if>
                                 </div>
                                 <div style="display: flex; gap: 1rem;">
-                                    <button style="background: linear-gradient(135deg, #D4A017 0%, #f4c430 100%); color: #164e31; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
+                                    <button style="background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); color: #111111; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
                                     <span style="background: #d4edda; color: #155724; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600;">Completed</span>
                                 </div>
                             </div>
@@ -148,8 +148,8 @@
                 </c:when>
                 <c:otherwise>
                     <div style="text-align: center; padding: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
-                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #D4A017; margin-bottom: 1rem;"></i>
-                        <h4 style="color: #164e31; margin-bottom: 1rem;">No Completed Projects Yet</h4>
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #D4AF37; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #111111; margin-bottom: 1rem;">No Completed Projects Yet</h4>
                         <p style="color: #666;">We're working hard on our first projects. Stay tuned for our amazing portfolio!</p>
                     </div>
                 </c:otherwise>

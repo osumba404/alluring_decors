@@ -70,7 +70,7 @@ public class AdminUsersServlet extends HttpServlet {
                 for (User user : users) {
                     String roleBadge = "";
                     if ("admin".equalsIgnoreCase(user.getRole())) {
-                        roleBadge = "<span style='background: linear-gradient(135deg, #D4A017 0%, #f4c430 100%); color: #164e31; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 0.85rem;'>Admin</span>";
+                        roleBadge = "<span style='background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); color: #111111; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 0.85rem;'>Admin</span>";
                     } else {
                         roleBadge = "<span style='background: #e9ecef; color: #495057; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 0.85rem;'>User</span>";
                     }

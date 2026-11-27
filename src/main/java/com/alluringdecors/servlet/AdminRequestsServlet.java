@@ -115,7 +115,7 @@ public class AdminRequestsServlet extends HttpServlet {
                 "<div class='dashboard-header'><div><h1 class='dashboard-title'>Service Requests</h1>" +
                 "<p class='dashboard-subtitle'>View and manage customer service requests</p></div>" +
                 "<button class='header-action-btn' onclick='showAddRequestForm()'><i class='fas fa-plus'></i> Add New Request</button></div>" +
-                "<h3 style='color: #164e31; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-list'></i> All Service Requests</h3>" +
+                "<h3 style='color: #111111; margin: 2rem 0 1rem 0; font-size: 1.5rem;'><i class='fas fa-list'></i> All Service Requests</h3>" +
                 "<table class='admin-table' style='margin-bottom: 3rem;'><thead><tr><th>ID</th><th>Client</th><th>Code</th><th>Domain</th><th>Project Description</th><th>Area (sqft)</th><th>Status</th><th>Date</th><th>Remarks</th><th>Actions</th></tr></thead><tbody>"
             );
             if (allRequests.isEmpty()) {

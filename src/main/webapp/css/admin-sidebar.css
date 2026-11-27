@@ -1,6 +1,6 @@
 /* Universal serif font enforcement */
 * {
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 /* Ensure Font Awesome icons display properly */
@@ -45,7 +45,7 @@ i.fas, i.far, i.fab {
     font-weight: 600;
     color: var(--primary);
     transition: opacity 0.3s ease;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 .sidebar.collapsed .sidebar-title {
@@ -78,7 +78,7 @@ i.fas, i.far, i.fab {
     text-decoration: none;
     transition: all 0.3s ease;
     border-left: 2px solid transparent;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
     font-size: 0.75rem;
 }
 
@@ -128,13 +128,13 @@ i.fas, i.far, i.fab {
     font-size: 1.88rem;
     color: var(--primary);
     margin-bottom: 0.38rem;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 .dashboard-subtitle {
     color: #666;
     font-size: 0.83rem;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 .admin-grid {
@@ -154,21 +154,21 @@ i.fas, i.far, i.fab {
 
 .admin-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 9px 23px rgba(212, 160, 23, 0.2);
-    border-color: #D4A017;
+    box-shadow: 0 9px 23px rgba(212, 175, 55, 0.2);
+    border-color: #D4AF37;
 }
 
 .admin-card h4 {
     color: var(--primary);
     margin-bottom: 0.75rem;
     font-size: 0.98rem;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 .admin-card p {
     color: #666;
     margin-bottom: 1.1rem;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
     font-size: 0.75rem;
 }
 
@@ -177,7 +177,7 @@ i.fas, i.far, i.fab {
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
-    font-family: serif !important;
+    font-family: 'Merriweather', Georgia, serif !important;
 }
 
 .admin-card a:hover {
@@ -186,14 +186,14 @@ i.fas, i.far, i.fab {
 
 /* Active sidebar item */
 .sidebar-item.active {
-    background: linear-gradient(90deg, rgba(212, 160, 23, 0.1) 0%, rgba(212, 160, 23, 0.05) 100%);
-    border-left-color: #D4A017;
-    color: #164e31;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border-left-color: #D4AF37;
+    color: #111111;
     font-weight: 600;
 }
 
 .sidebar-item.active .sidebar-item-icon {
-    color: #D4A017;
+    color: #D4AF37;
 }
 
 /* Ensure sidebar icons are visible */
@@ -204,14 +204,14 @@ i.fas, i.far, i.fab {
     display: inline-block !important;
     text-rendering: auto !important;
     -webkit-font-smoothing: antialiased !important;
-    color: #164e31 !important;
+    color: #111111 !important;
     font-size: 0.83rem !important;
 }
 
 .sidebar-item:hover .sidebar-item-icon i.fas {
-    color: #D4A017 !important;
+    color: #D4AF37 !important;
 }
 
 .sidebar-item.active .sidebar-item-icon i.fas {
-    color: #D4A017 !important;
+    color: #D4AF37 !important;
 }
