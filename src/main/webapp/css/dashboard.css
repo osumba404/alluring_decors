@@ -1,6 +1,6 @@
 /* Dashboard Specific Styles */
 .profile-header {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    background: #111111;
     color: white;
     padding: 3rem 0;
 }
@@ -63,28 +63,18 @@
     align-items: center;
     gap: 1.5rem;
     transition: all 0.3s ease;
-    border-left: 4px solid var(--accent);
+    border: 1px solid #E6E6E6;
 }
 
 .stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    border-color: var(--accent);
 }
 
-.stat-card.active {
-    border-left-color: #f39c12;
-}
-
-.stat-card.completed {
-    border-left-color: #27ae60;
-}
-
-.stat-card.pending {
-    border-left-color: #e74c3c;
-}
-
+.stat-card.active,
+.stat-card.completed,
+.stat-card.pending,
 .stat-card.new {
-    border-left-color: var(--primary);
+    border: 1px solid #E6E6E6;
     cursor: pointer;
 }
 

@@ -16,14 +16,9 @@
         <div class="container" style="max-width: 800px; margin: 0 auto;">
             <c:choose>
                 <c:when test="${service != null}">
-                    <div class="service-detail" style="background: white; padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-medium); border: 1px solid var(--border);">
-                        <div style="text-align: center; margin-bottom: 2rem;">
-                            <span style="background: var(--bg); color: var(--primary); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
-                                ${domain.name}
-                            </span>
-                        </div>
-                        
-                        <h1 style="color: var(--primary); text-align: center; margin-bottom: 2rem; font-size: 2.5rem;">${service.name}</h1>
+                    <div class="service-detail atelier-card" style="padding: 2.5rem;">
+                        <p class="kicker">${domain.name}</p>
+                        <h1 style="color: #111111; text-align: left; margin-bottom: 1.5rem; font-size: 2.4rem;">${service.name}</h1>
                         
                         <div style="margin-bottom: 3rem;">
                             <h3 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -32,21 +27,21 @@
                             <p style="color: #666; line-height: 1.8; font-size: 1.1rem;">${service.description}</p>
                         </div>
                         
-                        <div style="background: var(--bg); padding: 2rem; border-radius: 15px; margin-bottom: 3rem;">
+                        <div style="background: #FFFFFF; padding: 0; margin-bottom: 2rem;">
                             <h3 style="color: var(--primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                                 <i class="fas fa-money-bill-wave"></i> Pricing Information
                             </h3>
                             
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                                 <c:if test="${service.basePrice != null}">
-                                    <div style="background: white; padding: 1.5rem; border-radius: 10px; text-align: center; border: 2px solid var(--border);">
+                                    <div class="atelier-card" style="padding: 1.5rem; text-align: left;">
                                         <i class="fas fa-tag" style="color: var(--accent); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
                                         <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Base Price</h4>
                                         <p style="color: var(--accent); font-weight: 700; font-size: 1.3rem;">KES ${service.basePrice}</p>
                                     </div>
                                 </c:if>
                                 
-                                <div style="background: white; padding: 1.5rem; border-radius: 10px; text-align: center; border: 2px solid var(--accent);">
+                                <div class="atelier-card" style="padding: 1.5rem; text-align: left;">
                                     <i class="fas fa-calculator" style="color: var(--accent); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
                                     <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Per ${service.unit}</h4>
                                     <p style="color: var(--accent); font-weight: 700; font-size: 1.3rem;">KES ${service.pricePerSqft}</p>
@@ -55,13 +50,11 @@
                         </div>
                         
                         <div style="text-align: center;">
-                            <button onclick="requestService('${domain.name}')" 
-                                    style="background: var(--gradient-primary); color: white; padding: 1.2rem 3rem; border: none; border-radius: 12px; font-weight: 600; font-size: 1.1rem; cursor: pointer; margin-right: 1rem; transition: all 0.3s ease;">
-                                <i class="fas fa-paper-plane"></i> Request Service
+                            <button class="btn" onclick="requestService('${domain.name}')" style="margin-right: 1rem;">
+                                <i class="fas fa-paper-plane"></i> Request service
                             </button>
                             
-                            <a href="${pageContext.request.contextPath}/services/view-services?domainId=${domain.domainId}&domainName=${domain.name}" 
-                               style="background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 1.2rem 2rem; text-decoration: none; border-radius: 12px; font-weight: 600; transition: all 0.3s ease;">
+                            <a class="btn" href="${pageContext.request.contextPath}/services/view-services?domainId=${domain.domainId}&domainName=${domain.name}" style="background: #FFFFFF !important; color: #111111 !important;">
                                 <i class="fas fa-arrow-left"></i> Back to ${domain.name} Services
                             </a>
                         </div>

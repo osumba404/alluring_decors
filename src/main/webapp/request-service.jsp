@@ -16,13 +16,10 @@
     <jsp:include page="includes/navbar.jsp" />
 
     <main>
-        <section class="hero-section" style="background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); padding: 4rem 0; margin-bottom: 3rem;">
-            <div class="container">
-                <div class="hero-content" style="text-align: center; color: #D4AF37;">
-                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Request Service</h1>
-                    <p style="font-size: 1.2rem; opacity: 0.9;">Tell us about your project and we'll get back to you</p>
-                </div>
-            </div>
+        <section class="hero-section">
+            <p class="kicker">Commission</p>
+            <h1 style="color: #FFFFFF;">Request a service</h1>
+            <p>Tell us about the room, the deadline, and the result you want.</p>
         </section>
 
         <section class="services-preview">
@@ -72,10 +69,6 @@
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Alluring Decors. All rights reserved. | Designed with elegance.</p>
-        </div>
-    </footer>
+    <jsp:include page="includes/footer.jsp" />
 </body>
 </html>

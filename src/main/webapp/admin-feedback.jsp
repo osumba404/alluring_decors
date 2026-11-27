@@ -140,7 +140,7 @@
         }
         
         .modal-header {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
             padding: 25px 30px;
             border-bottom: 3px solid #D4AF37;
@@ -219,12 +219,12 @@
         }
         
         .action-btn.view {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
         }
         
         .action-btn.delete {
-            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            background: #C0392B;
             color: white;
         }
         
@@ -244,7 +244,7 @@
         }
         
         .admin-table th {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
             padding: 18px 15px;
             text-align: left;

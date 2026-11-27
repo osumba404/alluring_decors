@@ -186,9 +186,9 @@ i.fas, i.far, i.fab {
 
 /* Active sidebar item */
 .sidebar-item.active {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
-    border-left-color: #D4AF37;
-    color: #111111;
+    background: #111111;
+    border-left: 0;
+    color: #D4AF37;
     font-weight: 600;
 }
 

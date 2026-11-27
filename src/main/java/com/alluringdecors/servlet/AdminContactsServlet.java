@@ -43,13 +43,13 @@ public class AdminContactsServlet extends HttpServlet {
                 "<div style='background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); margin-top: 2rem;'>" +
                 "<h3 style='color: #111111; margin-bottom: 1.5rem; font-size: 1.3rem;'><i class='fas fa-address-card'></i> Current Contact Information</h3>" +
                 "<div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;'>" +
-                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #D4AF37;'>" +
+                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border: 1px solid #E6E6E6;'>" +
                 "<div style='display: flex; align-items: center; margin-bottom: 0.5rem;'><i class='fas fa-phone' style='color: #D4AF37; margin-right: 10px; font-size: 1.2rem;'></i><strong style='color: #111111;'>Phone</strong></div>" +
                 "<p style='margin: 0; color: #495057; font-size: 1.1rem;'>" + (phone.isEmpty() ? "Not set" : phone) + "</p></div>" +
-                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #D4AF37;'>" +
+                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border: 1px solid #E6E6E6;'>" +
                 "<div style='display: flex; align-items: center; margin-bottom: 0.5rem;'><i class='fas fa-envelope' style='color: #D4AF37; margin-right: 10px; font-size: 1.2rem;'></i><strong style='color: #111111;'>Email</strong></div>" +
                 "<p style='margin: 0; color: #495057; font-size: 1.1rem;'>" + (email.isEmpty() ? "Not set" : email) + "</p></div>" +
-                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #D4AF37;'>" +
+                "<div style='padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border: 1px solid #E6E6E6;'>" +
                 "<div style='display: flex; align-items: center; margin-bottom: 0.5rem;'><i class='fas fa-map-marker-alt' style='color: #D4AF37; margin-right: 10px; font-size: 1.2rem;'></i><strong style='color: #111111;'>Address</strong></div>" +
                 "<p style='margin: 0; color: #495057; font-size: 1.1rem;'>" + (address.isEmpty() ? "Not set" : primaryContact.getAddress()) + "</p></div>" +
                 "</div></div>"

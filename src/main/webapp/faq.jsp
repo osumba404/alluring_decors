@@ -35,13 +35,10 @@
                 <c:when test="${not empty faqs}">
                     <div class="faq-container">
                         <c:forEach var="faq" items="${faqs}" varStatus="status">
-                            <div class="faq-item slide-up" style="background: white; margin-bottom: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-md); border: 1px solid var(--border-light); overflow: hidden; transition: all var(--transition-normal);">
-                                <div class="faq-question" onclick="toggleFaq(${status.index})" 
-                                     style="padding: 2rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); transition: all var(--transition-normal);">
-                                    <h4 style="color: var(--primary); margin: 0; font-size: 1.2rem; font-weight: 600;">${faq.question}</h4>
-                                    <div style="width: 40px; height: 40px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: transform var(--transition-normal);">
-                                        <i class="fas fa-chevron-down faq-icon" style="transition: transform var(--transition-normal);"></i>
-                                    </div>
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFaq(${status.index})" style="padding: 1.4rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1.05rem;">${faq.question}</h4>
+                                    <i class="fas fa-chevron-down faq-icon faq-icon-plain"></i>
                                 </div>
                                 <div class="faq-answer" id="answer-${status.index}" 
                                      style="padding: 0 2rem; max-height: 0; overflow: hidden; transition: all var(--transition-normal);">

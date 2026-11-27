@@ -130,8 +130,8 @@ public class AdminRequestsServlet extends HttpServlet {
                         "</span></td><td>" + date + "</td><td>" + (req.getRemarks() != null && !req.getRemarks().trim().isEmpty() ? req.getRemarks().substring(0, Math.min(req.getRemarks().length(), 50)) + "..." : "") + "</td><td>" +
                         "<button class='action-btn view' onclick=\"viewServiceRequest(" + req.getRequestId() + ")\"><i class='fas fa-eye'></i> View</button> " +
                         "<button class='action-btn' onclick=\"editServiceRequest(" + req.getRequestId() + ")\"><i class='fas fa-edit'></i> Edit</button> " +
-                        "<button class='action-btn' style='background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white;' onclick=\"updateRequestStatus(" + req.getRequestId() + ")\"><i class='fas fa-sync'></i> Status</button> " +
-                        "<button class='action-btn' style='background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white;' onclick=\"approveRequest(" + req.getRequestId() + ")\"><i class='fas fa-check'></i> Approve</button> " +
+                        "<button class='action-btn' style='background: #0E7490; color: white;' onclick=\"updateRequestStatus(" + req.getRequestId() + ")\"><i class='fas fa-sync'></i> Status</button> " +
+                        "<button class='action-btn' style='background: #1F7A3A; color: white;' onclick=\"approveRequest(" + req.getRequestId() + ")\"><i class='fas fa-check'></i> Approve</button> " +
                         "<button class='action-btn delete' onclick=\"rejectRequest(" + req.getRequestId() + ")\"><i class='fas fa-times'></i> Reject</button> " +
                         "<button class='action-btn delete' onclick=\"deleteRequest(" + req.getRequestId() + ")\"><i class='fas fa-trash'></i> Delete</button></td></tr>"
                     );

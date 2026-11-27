@@ -50,118 +50,96 @@
 
         <!-- Ongoing Projects -->
         <section class="project-section" data-category="ongoing" style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: #111111; margin-bottom: 1rem; font-size: 2.5rem;">
-                    <i class="fas fa-hammer" style="color: #D4AF37;"></i>
-                    Ongoing Projects
-                </h2>
-                <p style="color: #666;">Projects currently in progress</p>
-            </div>
+            <p class="kicker"><i class="fas fa-hammer"></i> In the studio</p>
+            <h2>Ongoing projects</h2>
             
             <c:choose>
                 <c:when test="${not empty ongoingProjects}">
-                    <c:forEach var="project" items="${ongoingProjects}" varStatus="status">
-                        <div class="project-row" style="display: flex; align-items: center; margin-bottom: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); overflow: hidden; min-height: 400px; ${status.index % 2 == 1 ? 'flex-direction: row-reverse;' : ''}">
-                            <div class="project-image" style="flex: 1; height: 400px;">
+                    <div class="portfolio-grid">
+                    <c:forEach var="project" items="${ongoingProjects}">
+                        <article class="atelier-card">
+                            <div class="atelier-media">
                                 <c:choose>
                                     <c:when test="${project.thumbnailUrl != null && !empty project.thumbnailUrl}">
-                                        <img src="${project.thumbnailUrl}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <img src="${project.thumbnailUrl}" alt="${project.title}">
                                     </c:when>
                                     <c:otherwise>
-                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 4rem;">
-                                            <i class="fas fa-building"></i>
-                                        </div>
+                                        <div class="atelier-placeholder"><i class="fas fa-building"></i></div>
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="project-content" style="flex: 1; padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
-                                <h4 style="color: #111111; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
-                                <p style="color: #666; font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">${project.shortDescription}</p>
-                                <div style="margin-bottom: 1.5rem;">
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
-                                    <c:if test="${project.startDate != null}">
-                                        <p><strong style="color: #111111;">Started:</strong> <span style="color: #666;">${project.startDate}</span></p>
-                                    </c:if>
-                                </div>
-                                <div style="display: flex; gap: 1rem;">
-                                    <button style="background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); color: #111111; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
-                                    <span style="background: #fff3cd; color: #856404; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600;">In Progress</span>
-                                </div>
+                            <div class="atelier-body">
+                                <p class="kicker"><i class="fas fa-clock"></i> In progress</p>
+                                <h4>${project.title}</h4>
+                                <p>${project.shortDescription}</p>
+                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName}</p>
+                                <p class="meta"><i class="fas fa-map-marker-alt"></i> ${project.location}</p>
+                                <c:if test="${project.startDate != null}">
+                                    <p class="meta"><i class="fas fa-calendar"></i> ${project.startDate}</p>
+                                </c:if>
+                                <button class="btn" onclick="viewProjectDetails(${project.projectId})">More details</button>
                             </div>
-                        </div>
+                        </article>
                     </c:forEach>
+                    </div>
                 </c:when>
                 <c:otherwise>
-                    <div style="text-align: center; padding: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
-                        <i class="fas fa-tools" style="font-size: 4rem; color: #D4AF37; margin-bottom: 1rem;"></i>
-                        <h4 style="color: #111111; margin-bottom: 1rem;">No Ongoing Projects</h4>
-                        <p style="color: #666;">We currently have no ongoing projects. Check back soon for updates!</p>
-                    </div>
+                    <article class="atelier-card" style="padding: 2.5rem;">
+                        <i class="fas fa-tools" style="color: #D4AF37; font-size: 1.6rem;"></i>
+                        <h4>No ongoing projects</h4>
+                        <p>Nothing is in progress right now. The completed archive is below.</p>
+                    </article>
                 </c:otherwise>
             </c:choose>
         </section>
 
         <!-- Accomplished Projects -->
         <section class="project-section" data-category="accomplished" style="padding: 2rem 5%; max-width: 1200px; margin: 2rem auto;">
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: #111111; margin-bottom: 1rem; font-size: 2.5rem;">
-                    <i class="fas fa-check-circle" style="color: #28a745;"></i>
-                    Completed Projects
-                </h2>
-                <p style="color: #666;">Our portfolio of successful transformations</p>
-            </div>
+            <p class="kicker"><i class="fas fa-check-circle"></i> Archive</p>
+            <h2>Completed projects</h2>
             
             <c:choose>
                 <c:when test="${not empty accomplishedProjects}">
-                    <c:forEach var="project" items="${accomplishedProjects}" varStatus="status">
-                        <div class="project-row" style="display: flex; align-items: center; margin-bottom: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); overflow: hidden; min-height: 400px; ${status.index % 2 == 1 ? 'flex-direction: row-reverse;' : ''}">
-                            <div class="project-image" style="flex: 1; height: 400px;">
+                    <div class="portfolio-grid">
+                    <c:forEach var="project" items="${accomplishedProjects}">
+                        <article class="atelier-card">
+                            <div class="atelier-media">
                                 <c:choose>
                                     <c:when test="${project.thumbnailUrl != null && !empty project.thumbnailUrl}">
-                                        <img src="${project.thumbnailUrl}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <img src="${project.thumbnailUrl}" alt="${project.title}">
                                     </c:when>
                                     <c:otherwise>
-                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 4rem;">
-                                            <i class="fas fa-building"></i>
-                                        </div>
+                                        <div class="atelier-placeholder"><i class="fas fa-building"></i></div>
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="project-content" style="flex: 1; padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
-                                <h4 style="color: #111111; font-size: 2rem; margin-bottom: 1rem;">${project.title}</h4>
-                                <p style="color: #666; font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">${project.shortDescription}</p>
-                                <div style="margin-bottom: 1.5rem;">
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Client:</strong> <span style="color: #666;">${project.clientName}</span></p>
-                                    <p style="margin-bottom: 0.5rem;"><strong style="color: #111111;">Location:</strong> <span style="color: #666;">${project.location}</span></p>
-                                    <c:if test="${project.startDate != null}">
-                                        <p><strong style="color: #111111;">Completed:</strong> <span style="color: #666;">${project.startDate}</span></p>
-                                    </c:if>
-                                </div>
-                                <div style="display: flex; gap: 1rem;">
-                                    <button style="background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); color: #111111; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="viewProjectDetails(${project.projectId})">More Details</button>
-                                    <span style="background: #d4edda; color: #155724; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600;">Completed</span>
-                                </div>
+                            <div class="atelier-body">
+                                <p class="kicker"><i class="fas fa-check"></i> Completed</p>
+                                <h4>${project.title}</h4>
+                                <p>${project.shortDescription}</p>
+                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName}</p>
+                                <p class="meta"><i class="fas fa-map-marker-alt"></i> ${project.location}</p>
+                                <c:if test="${project.startDate != null}">
+                                    <p class="meta"><i class="fas fa-calendar"></i> ${project.startDate}</p>
+                                </c:if>
+                                <button class="btn" onclick="viewProjectDetails(${project.projectId})">More details</button>
                             </div>
-                        </div>
+                        </article>
                     </c:forEach>
+                    </div>
                 </c:when>
                 <c:otherwise>
-                    <div style="text-align: center; padding: 4rem; background: white; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
-                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #D4AF37; margin-bottom: 1rem;"></i>
-                        <h4 style="color: #111111; margin-bottom: 1rem;">No Completed Projects Yet</h4>
-                        <p style="color: #666;">We're working hard on our first projects. Stay tuned for our amazing portfolio!</p>
-                    </div>
+                    <article class="atelier-card" style="padding: 2.5rem;">
+                        <i class="fas fa-check-circle" style="color: #D4AF37; font-size: 1.6rem;"></i>
+                        <h4>No completed projects yet</h4>
+                        <p>Finished work will be collected here.</p>
+                    </article>
                 </c:otherwise>
             </c:choose>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Alluring Decors. All rights reserved. | Designed with elegance.</p>
-        </div>
-    </footer>
+    <jsp:include page="includes/footer.jsp" />
 
     <script>
         // Filter functionality

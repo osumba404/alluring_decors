@@ -35,46 +35,28 @@
         <!-- Content Sections -->
         <c:choose>
             <c:when test="${not empty allContent}">
-                <section style="padding: 4rem 5%; max-width: 1200px; margin: 0 auto;">
-                    <div class="content-grid" style="display: grid; gap: 3rem;">
-                        <c:forEach var="content" items="${allContent}" varStatus="status">
-                            <div class="content-item slide-up" style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-light); transition: all var(--transition-normal);">
-                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                                    <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
-                                        <c:choose>
-                                            <c:when test="${content.key.contains('mission')}">
-                                                <i class="fas fa-bullseye"></i>
-                                            </c:when>
-                                            <c:when test="${content.key.contains('vision')}">
-                                                <i class="fas fa-eye"></i>
-                                            </c:when>
-                                            <c:when test="${content.key.contains('about')}">
-                                                <i class="fas fa-info-circle"></i>
-                                            </c:when>
-                                            <c:when test="${content.key.contains('service')}">
-                                                <i class="fas fa-cogs"></i>
-                                            </c:when>
-                                            <c:otherwise>
-                                                <i class="fas fa-star"></i>
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </div>
-                                    <h3 style="color: var(--primary); margin: 0; font-size: 1.8rem; text-transform: capitalize;">
-                                        ${content.key.replace('_', ' ')}
-                                    </h3>
-                                </div>
-                                <p style="color: var(--text-light); line-height: 1.8; font-size: 1.1rem; margin: 0;">${content.value}</p>
-                            </div>
-                        </c:forEach>
-                    </div>
+                <section class="story-list">
+                    <c:forEach var="content" items="${allContent}">
+                        <article class="story-block">
+                            <h3>
+                                <c:choose>
+                                    <c:when test="${content.key.contains('mission')}"><i class="fas fa-bullseye"></i></c:when>
+                                    <c:when test="${content.key.contains('vision')}"><i class="fas fa-eye"></i></c:when>
+                                    <c:when test="${content.key.contains('about')}"><i class="fas fa-info-circle"></i></c:when>
+                                    <c:when test="${content.key.contains('service')}"><i class="fas fa-cogs"></i></c:when>
+                                    <c:otherwise><i class="fas fa-star"></i></c:otherwise>
+                                </c:choose>
+                                ${content.key.replace('_', ' ')}
+                            </h3>
+                            <p>${content.value}</p>
+                        </article>
+                    </c:forEach>
                 </section>
             </c:when>
             <c:otherwise>
                 <section style="padding: 4rem 5%; text-align: center;">
-                    <div style="background: var(--white); padding: 4rem 2rem; border-radius: 20px; box-shadow: var(--shadow-lg); max-width: 600px; margin: 0 auto;">
-                        <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: white; font-size: 2rem;">
-                            <i class="fas fa-info-circle"></i>
-                        </div>
+                    <div class="atelier-card" style="max-width: 560px; margin: 0 auto; padding: 2.5rem;">
+                        <i class="fas fa-info-circle" style="color: #D4AF37; font-size: 1.4rem;"></i>
                         <h3 style="color: var(--primary); margin-bottom: 1rem;">Content Coming Soon</h3>
                         <p style="color: var(--text-light); margin-bottom: 2rem;">We're updating our about section with exciting new content. Please check back soon!</p>
                         <a href="${pageContext.request.contextPath}/contact" class="btn btn-primary">Contact Us</a>
@@ -84,45 +66,26 @@
         </c:choose>
 
         <!-- Values Section -->
-        <section style="padding: 4rem 5%; background: var(--white); margin: 4rem 0; border-radius: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto; box-shadow: var(--shadow-sm);">
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: var(--primary); margin-bottom: 1rem;">Our Core Values</h2>
-                <p style="color: var(--text-light); font-size: 1.1rem;">The principles that guide everything we do</p>
+        <section class="values-row">
+            <div>
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>We look for quieter, more precise ways to shape a room, then build them with current materials and methods.</p>
             </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-                <div class="slide-up" style="text-align: center; padding: 2rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 1.8rem;">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h4 style="margin-bottom: 1rem; color: var(--primary);">Innovation</h4>
-                    <p style="color: var(--text-light); line-height: 1.6;">We constantly explore new design trends and technologies to bring fresh, creative solutions to every project.</p>
-                </div>
-                
-                <div class="slide-up" style="text-align: center; padding: 2rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 1.8rem;">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h4 style="margin-bottom: 1rem; color: var(--primary);">Integrity</h4>
-                    <p style="color: var(--text-light); line-height: 1.6;">Honest communication, transparent pricing, and ethical business practices form the foundation of our relationships.</p>
-                </div>
-                
-                <div class="slide-up" style="text-align: center; padding: 2rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 1.8rem;">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                    <h4 style="margin-bottom: 1rem; color: var(--primary);">Excellence</h4>
-                    <p style="color: var(--text-light); line-height: 1.6;">We strive for perfection in every detail, ensuring the highest quality in materials, craftsmanship, and service.</p>
-                </div>
+            <div>
+                <i class="fas fa-handshake"></i>
+                <h4>Integrity</h4>
+                <p>Clear fees, plain language, and a schedule you can follow from the first conversation to handover.</p>
+            </div>
+            <div>
+                <i class="fas fa-gem"></i>
+                <h4>Excellence</h4>
+                <p>Materials, joinery, and lighting are specified together so the finished room holds one standard.</p>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Alluring Decors. All rights reserved. | Designed with elegance.</p>
-        </div>
-    </footer>
+    <jsp:include page="includes/footer.jsp" />
 
     <script>
         // Add hover effects to content items

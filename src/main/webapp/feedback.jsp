@@ -37,8 +37,7 @@
                 </div>
             </c:if>
 
-            <form method="post" class="auth-form slide-up" style="background: white; padding: 3rem; border-radius: 24px; box-shadow: var(--shadow-2xl); border: 1px solid var(--border-light); position: relative;">
-                <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-accent); border-radius: 24px 24px 0 0;"></div>
+            <form method="post" class="auth-form" style="background: #FFFFFF; padding: 2.5rem; border: 1px solid #E6E6E6;">
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                     <div class="form-group">

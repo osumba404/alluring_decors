@@ -29,7 +29,7 @@
         }
         
         .modal-content {
-            background: linear-gradient(135deg, #FFFFFF 0%, #ffffff 100%);
+            background: #FFFFFF;
             margin: 3% auto;
             padding: 0;
             border-radius: 15px;
@@ -43,7 +43,7 @@
         }
         
         .modal-header {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
             padding: 19px 23px;
             border-bottom: 2px solid #D4AF37;
@@ -123,7 +123,7 @@
         }
         
         .modal .btn-primary {
-            background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%);
+            background: #D4AF37;
             border: none;
             color: #111111;
             padding: 11px 23px;
@@ -144,7 +144,7 @@
         
         /* Action Buttons */
         .action-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%);
+            background: #D4AF37;
             border: none;
             color: #111111;
             padding: 6px 12px;
@@ -163,12 +163,12 @@
         }
         
         .action-btn.view {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
         }
         
         .action-btn.delete {
-            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            background: #C0392B;
             color: white;
         }
         
@@ -196,7 +196,7 @@
         
         /* Success Message */
         .success-message {
-            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            background: #1F7A3A;
             color: white;
             padding: 15px 20px;
             border-radius: 8px;
@@ -222,7 +222,7 @@
         }
         
         .admin-table th {
-            background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%);
+            background: #111111;
             color: #D4AF37;
             padding: 14px 11px;
             text-align: left;
@@ -245,7 +245,7 @@
         
         /* Header Action Button */
         .header-action-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%);
+            background: #D4AF37;
             border: none;
             color: #111111;
             padding: 9px 18px;
@@ -356,7 +356,7 @@
             <div class="admin-grid">
                 <div class="admin-card" onclick="loadContent('users')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-users" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Users</h4>
@@ -365,7 +365,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('projects')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-project-diagram" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Projects</h4>
@@ -375,7 +375,7 @@
 
                 <div class="admin-card" onclick="loadContent('domains')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-tags" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Domains</h4>
@@ -384,7 +384,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('services')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-cogs" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Services</h4>
@@ -393,7 +393,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('content')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-edit" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Content</h4>
@@ -402,7 +402,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('contacts')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-phone" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Contacts</h4>
@@ -411,7 +411,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('feedback')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-comments" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Feedback</h4>
@@ -420,7 +420,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('faqs')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-question-circle" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">FAQs</h4>
@@ -429,7 +429,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('requests')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-envelope" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Service Requests</h4>
@@ -438,7 +438,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('bills')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-file-invoice" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Bill Details</h4>
@@ -447,7 +447,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('payments')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-credit-card" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Payment Details</h4>
@@ -456,7 +456,7 @@
                 </div>
                 <div class="admin-card" onclick="loadContent('heroes')" style="cursor: pointer;">
                     <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #D4AF37 0%, #F0D78C 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
                             <i class="fas fa-images" style="color: #111111; font-size: 1.5rem;"></i>
                         </div>
                         <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Hero Carousel</h4>
@@ -794,17 +794,17 @@
                 .then(feedback => {
                     const modalContent = 
                         '<div style="background: white; padding: 0; border-radius: 12px;">' +
-                        '<div style="background: linear-gradient(135deg, #111111 0%, #2A2A2A 100%); color: #D4AF37; padding: 20px; border-radius: 12px 12px 0 0; text-align: center;">' +
+                        '<div style="background: #111111; color: #D4AF37; padding: 20px; border-radius: 12px 12px 0 0; text-align: center;">' +
                         '<h3 style="margin: 0; font-size: 1.4rem;"><i class="fas fa-comment-alt"></i> Feedback Report</h3>' +
                         '</div>' +
                         '<div style="padding: 25px;">' +
                         '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">' +
-                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37;"><strong>Feedback ID:</strong><br>' + feedback.feedbackId + '</div>' +
-                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37;"><strong>Name:</strong><br>' + (feedback.name || 'Anonymous') + '</div>' +
-                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37;"><strong>Email:</strong><br>' + (feedback.email || 'Not provided') + '</div>' +
-                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37;"><strong>Type:</strong><br>' + (feedback.type || 'General') + '</div>' +
+                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #E6E6E6;"><strong>Feedback ID:</strong><br>' + feedback.feedbackId + '</div>' +
+                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #E6E6E6;"><strong>Name:</strong><br>' + (feedback.name || 'Anonymous') + '</div>' +
+                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #E6E6E6;"><strong>Email:</strong><br>' + (feedback.email || 'Not provided') + '</div>' +
+                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #E6E6E6;"><strong>Type:</strong><br>' + (feedback.type || 'General') + '</div>' +
                         '</div>' +
-                        '<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #111111; margin-bottom: 20px;"><strong>Message:</strong><br>' +
+                        '<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #E6E6E6; margin-bottom: 20px;"><strong>Message:</strong><br>' +
                         '<div style="margin-top: 8px; line-height: 1.6; color: #495057;">' + (feedback.message || 'No message') + '</div></div>' +
                         '<div style="text-align: center; color: #6c757d; font-size: 0.9rem; border-top: 1px solid #e9ecef; padding-top: 15px;">Submitted on: ' + (feedback.submittedAt || 'Unknown date') + '</div>' +
                         '</div></div>';
@@ -955,7 +955,7 @@
                         '<div><strong>Request Date:</strong><br>' + (request.requestedAt || 'N/A') + '</div>' +
                         '</div>' +
                         '<div style="margin-bottom: 20px;"><strong>Project Description:</strong><br>' +
-                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #111111;">' + (request.description || 'No description provided') + '</div></div>' +
+                        '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #E6E6E6;">' + (request.description || 'No description provided') + '</div></div>' +
                         '<form method="post" action="/alluring-decors/admin/requests" data-direct-submit onsubmit="closeModal(); return true;">' +
                         '<input type="hidden" name="action" value="updateRemarks">' +
                         '<input type="hidden" name="requestId" value="' + request.requestId + '">' +

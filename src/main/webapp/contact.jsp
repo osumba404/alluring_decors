@@ -72,45 +72,26 @@
         </section>
 
         <!-- Additional Info Section -->
-        <section style="padding: 4rem 5%; background: var(--white); margin: 4rem 0; border-radius: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto; box-shadow: var(--shadow-sm);">
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 style="color: var(--primary); margin-bottom: 1rem;">Why Choose Alluring Decors?</h2>
-                <p style="color: var(--text-light); font-size: 1.1rem;">Experience the difference with our professional interior design services</p>
+        <section class="values-row">
+            <div>
+                <i class="fas fa-award"></i>
+                <h4>Expert team</h4>
+                <p>Designers who stay with the project from the first plan through installation.</p>
             </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <h4 style="margin-bottom: 0.5rem;">Expert Team</h4>
-                    <p style="color: var(--text-light);">Professional designers with years of experience</p>
-                </div>
-                
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h4 style="margin-bottom: 0.5rem;">Timely Delivery</h4>
-                    <p style="color: var(--text-light);">Projects completed on schedule, every time</p>
-                </div>
-                
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h4 style="margin-bottom: 0.5rem;">Customer Satisfaction</h4>
-                    <p style="color: var(--text-light);">Your happiness is our top priority</p>
-                </div>
+            <div>
+                <i class="fas fa-clock"></i>
+                <h4>A kept schedule</h4>
+                <p>Drawings, orders, and site work are sequenced so the date you were given still holds.</p>
+            </div>
+            <div>
+                <i class="fas fa-heart"></i>
+                <h4>A room you can live in</h4>
+                <p>The brief is yours. We edit it until the space feels settled, not staged.</p>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Alluring Decors. All rights reserved. | Designed with elegance.</p>
-        </div>
-    </footer>
+    <jsp:include page="includes/footer.jsp" />
 
     <script>
         // Add animation classes when elements come into view

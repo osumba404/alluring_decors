@@ -27,53 +27,38 @@
 
         <section class="services-domains" style="padding: 4rem 2rem;">
             <div class="container">
-                <h3 style="text-align: center; color: #111111; margin-bottom: 2rem; font-size: 2rem;">Our Service Domains</h3>
+                <p class="kicker">Catalogue</p>
+                <h3>Service domains</h3>
                 
-                <div class="search-container" style="text-align: center; margin-bottom: 3rem;">
-                    <input type="text" id="domainSearch" placeholder="Search domains..." 
-                           style="padding: 1rem 1.5rem; width: 100%; max-width: 400px; border: 2px solid #E0E0E0; border-radius: 25px; font-size: 1rem; outline: none;"
-                           onkeyup="searchDomains()">
+                <div class="search-container" style="margin: 1.5rem 0 2rem;">
+                    <input type="text" id="domainSearch" class="studio-search" placeholder="Search domains" onkeyup="searchDomains()">
                 </div>
                 
                 <c:forEach var="domain" items="${domains}" varStatus="status">
-                    <div class="domain-section" style="margin-bottom: 4rem; background: white; border-radius: 20px; box-shadow: var(--shadow-light); border: 1px solid var(--border); overflow: hidden; height: 300px;">
-                        <div style="display: flex; height: 100%; ${status.index % 2 == 1 ? 'flex-direction: row-reverse;' : ''}">
-                            <div style="width: 50%; height: 100%; position: relative;">
-                                <c:if test="${not empty domain.iconUrl}">
-                                    <img src="${domain.iconUrl}" alt="${domain.name}" style="width: 100%; height: 100%; object-fit: cover;">
-                                </c:if>
-                                <c:if test="${empty domain.iconUrl}">
-                                    <div style="width: 100%; height: 100%; background: var(--gradient-accent); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 4rem;">
-                                        <i class="fas fa-home"></i>
-                                    </div>
-                                </c:if>
-                            </div>
-                            
-                            <div style="width: 50%; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
-                                <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.8rem;">${domain.name}</h4>
-                                <p style="color: #666; margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.6;">${domain.description}</p>
-                                
-                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                                    <div style="background: var(--bg); padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid var(--border);">
-                                        <i class="fas fa-list" style="color: var(--accent); margin-right: 0.5rem;"></i>
-                                        <span style="color: var(--accent); font-weight: 700; font-size: 1.2rem;">${domain.serviceCount}</span>
-                                        <span style="color: #666; margin-left: 0.3rem;">Services</span>
-                                    </div>
-                                </div>
-                                
-                                <button class="view-services-btn" onclick="viewServices(${domain.domainId}, '${domain.name}')" 
-                                        style="background: var(--gradient-primary); color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; align-self: flex-start;">
-                                    <span style="margin-right: 0.5rem;">→</span>View Services
-                                </button>
-                            </div>
+                    <article class="domain-section domain-feature ${status.index % 2 == 1 ? 'flip' : ''}">
+                        <div class="domain-media">
+                            <c:if test="${not empty domain.iconUrl}">
+                                <img src="${domain.iconUrl}" alt="${domain.name}">
+                            </c:if>
+                            <c:if test="${empty domain.iconUrl}">
+                                <div class="domain-placeholder"><i class="fas fa-home"></i></div>
+                            </c:if>
                         </div>
-                    </div>
+                        <div class="domain-copy">
+                            <p class="kicker"><i class="fas fa-list"></i> ${domain.serviceCount} services</p>
+                            <h4>${domain.name}</h4>
+                            <p class="domain-blurb">${domain.description}</p>
+                            <button class="btn view-services-btn" onclick="viewServices(${domain.domainId}, '${domain.name}')">
+                                <i class="fas fa-arrow-right"></i> View services
+                            </button>
+                        </div>
+                    </article>
                 </c:forEach>
                 
-                <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 12px;">
-                    <h4 style="color: #111111; margin-bottom: 1rem;">Multiple Domain Services</h4>
-                    <p style="color: #666; margin-bottom: 2rem;">You can opt for more than one domain for comprehensive service coverage</p>
-                    <a href="${pageContext.request.contextPath}/login.jsp" style="background: #111111; color: #D4AF37; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 600;">View My Service Requests</a>
+                <div class="atelier-card" style="padding: 2rem; margin-top: 1rem;">
+                    <h4>More than one domain</h4>
+                    <p>A project can draw on several domains. Sign in to review the requests already on your account.</p>
+                    <a class="btn" href="${pageContext.request.contextPath}/login.jsp"><i class="fas fa-folder-open"></i> View my requests</a>
                 </div>
             </div>
         </section>
@@ -89,10 +74,11 @@
                 
                 domainSections.forEach(section => {
                     const domainName = section.querySelector('h4').textContent.toLowerCase();
-                    const domainDesc = section.querySelector('p').textContent.toLowerCase();
+                    const blurb = section.querySelector('.domain-blurb');
+                    const domainDesc = blurb ? blurb.textContent.toLowerCase() : '';
                     
                     if (domainName.includes(searchTerm) || domainDesc.includes(searchTerm)) {
-                        section.style.display = 'block';
+                        section.style.display = 'grid';
                     } else {
                         section.style.display = 'none';
                     }
@@ -157,10 +143,6 @@
         </style>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Alluring Decors. All rights reserved. | Designed with elegance.</p>
-        </div>
-    </footer>
+    <jsp:include page="includes/footer.jsp" />
 </body>
 </html>
