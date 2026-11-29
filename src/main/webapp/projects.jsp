@@ -34,19 +34,11 @@
         </section>
 
         <!-- Project Filters -->
-        <section style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
-                <button class="filter-btn active" onclick="filterProjects('all')" style="padding: 0.75rem 1.5rem; border: 2px solid var(--primary); background: var(--primary); color: white; border-radius: 25px; cursor: pointer; font-weight: 600; transition: all var(--transition-normal);">
-                    All Projects
-                </button>
-                <button class="filter-btn" onclick="filterProjects('ongoing')" style="padding: 0.75rem 1.5rem; border: 2px solid var(--border); background: white; color: var(--text); border-radius: 25px; cursor: pointer; font-weight: 600; transition: all var(--transition-normal);">
-                    Ongoing
-                </button>
-                <button class="filter-btn" onclick="filterProjects('accomplished')" style="padding: 0.75rem 1.5rem; border: 2px solid var(--border); background: white; color: var(--text); border-radius: 25px; cursor: pointer; font-weight: 600; transition: all var(--transition-normal);">
-                    Completed
-                </button>
-            </div>
-        </section>
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+            <button type="button" class="filter-btn" onclick="filterProjects('ongoing', this)">Ongoing</button>
+            <button type="button" class="filter-btn" onclick="filterProjects('accomplished', this)">Completed</button>
+        </div>
 
         <!-- Ongoing Projects -->
         <section class="project-section" data-category="ongoing" style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
@@ -55,30 +47,26 @@
             
             <c:choose>
                 <c:when test="${not empty ongoingProjects}">
-                    <div class="portfolio-grid">
-                    <c:forEach var="project" items="${ongoingProjects}">
-                        <article class="atelier-card">
-                            <div class="atelier-media">
+                    <div class="portfolio-grid ledger">
+                    <c:forEach var="project" items="${ongoingProjects}" varStatus="status">
+                        <article class="ledger-row with-thumb">
+                            <span class="ledger-thumb">
                                 <c:choose>
                                     <c:when test="${project.thumbnailUrl != null && !empty project.thumbnailUrl}">
-                                        <img src="${project.thumbnailUrl}" alt="${project.title}">
+                                        <img src="${project.thumbnailUrl}" alt="">
                                     </c:when>
                                     <c:otherwise>
-                                        <div class="atelier-placeholder"><i class="fas fa-building"></i></div>
+                                        <i class="fas fa-building"></i>
                                     </c:otherwise>
                                 </c:choose>
-                            </div>
-                            <div class="atelier-body">
+                            </span>
+                            <div class="ledger-copy">
                                 <p class="kicker"><i class="fas fa-clock"></i> In progress</p>
                                 <h4>${project.title}</h4>
                                 <p>${project.shortDescription}</p>
-                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName}</p>
-                                <p class="meta"><i class="fas fa-map-marker-alt"></i> ${project.location}</p>
-                                <c:if test="${project.startDate != null}">
-                                    <p class="meta"><i class="fas fa-calendar"></i> ${project.startDate}</p>
-                                </c:if>
-                                <button class="btn" onclick="viewProjectDetails(${project.projectId})">More details</button>
+                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName} <i class="fas fa-map-marker-alt"></i> ${project.location}</p>
                             </div>
+                            <button type="button" class="ledger-go" onclick="viewProjectDetails(${project.projectId})">Details</button>
                         </article>
                     </c:forEach>
                     </div>
@@ -100,30 +88,26 @@
             
             <c:choose>
                 <c:when test="${not empty accomplishedProjects}">
-                    <div class="portfolio-grid">
+                    <div class="portfolio-grid ledger">
                     <c:forEach var="project" items="${accomplishedProjects}">
-                        <article class="atelier-card">
-                            <div class="atelier-media">
+                        <article class="ledger-row with-thumb">
+                            <span class="ledger-thumb">
                                 <c:choose>
                                     <c:when test="${project.thumbnailUrl != null && !empty project.thumbnailUrl}">
-                                        <img src="${project.thumbnailUrl}" alt="${project.title}">
+                                        <img src="${project.thumbnailUrl}" alt="">
                                     </c:when>
                                     <c:otherwise>
-                                        <div class="atelier-placeholder"><i class="fas fa-building"></i></div>
+                                        <i class="fas fa-building"></i>
                                     </c:otherwise>
                                 </c:choose>
-                            </div>
-                            <div class="atelier-body">
+                            </span>
+                            <div class="ledger-copy">
                                 <p class="kicker"><i class="fas fa-check"></i> Completed</p>
                                 <h4>${project.title}</h4>
                                 <p>${project.shortDescription}</p>
-                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName}</p>
-                                <p class="meta"><i class="fas fa-map-marker-alt"></i> ${project.location}</p>
-                                <c:if test="${project.startDate != null}">
-                                    <p class="meta"><i class="fas fa-calendar"></i> ${project.startDate}</p>
-                                </c:if>
-                                <button class="btn" onclick="viewProjectDetails(${project.projectId})">More details</button>
+                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName} <i class="fas fa-map-marker-alt"></i> ${project.location}</p>
                             </div>
+                            <button type="button" class="ledger-go" onclick="viewProjectDetails(${project.projectId})">Details</button>
                         </article>
                     </c:forEach>
                     </div>
@@ -143,22 +127,12 @@
 
     <script>
         // Filter functionality
-        function filterProjects(category) {
+        function filterProjects(category, button) {
             const sections = document.querySelectorAll('.project-section');
             const buttons = document.querySelectorAll('.filter-btn');
             
-            // Update button states
-            buttons.forEach(btn => {
-                btn.style.background = 'white';
-                btn.style.color = 'var(--text)';
-                btn.style.borderColor = 'var(--border)';
-                btn.classList.remove('active');
-            });
-            
-            event.target.style.background = 'var(--primary)';
-            event.target.style.color = 'white';
-            event.target.style.borderColor = 'var(--primary)';
-            event.target.classList.add('active');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (button) button.classList.add('active');
             
             // Show/hide sections
             sections.forEach(section => {

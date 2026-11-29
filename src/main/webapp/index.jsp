@@ -16,10 +16,11 @@
     <jsp:include page="includes/navbar.jsp" />
 
     <main>
-        <section class="hero-carousel">
+        <section class="stage">
             <c:forEach var="hero" items="${heroes}" varStatus="status">
-                <div class="hero-slide ${status.index == 0 ? 'active' : ''}" style="background-color: #111111;<c:if test='${hero.backgroundImage != null}'> background-image: url('${hero.backgroundImage}');</c:if>">
-                    <div class="hero-content">
+                <article class="stage-panel ${status.index == 0 ? 'active' : ''}">
+                    <div class="stage-copy">
+                        <span class="stage-index">0${status.index + 1}</span>
                         <c:if test="${hero.subtitle != null}">
                             <span class="hero-subtitle">${hero.subtitle}</span>
                         </c:if>
@@ -34,15 +35,14 @@
                             </c:if>
                         </div>
                     </div>
-                </div>
+                    <div class="stage-photo" style="background-color: #1A1A1A;<c:if test='${hero.backgroundImage != null}'> background-image: url('${hero.backgroundImage}');</c:if>"></div>
+                </article>
             </c:forEach>
             <c:if test="${fn:length(heroes) > 1}">
-                <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
-                <div class="carousel-dots">
-                    <c:forEach var="hero" items="${heroes}" varStatus="status">
-                        <span class="dot ${status.index == 0 ? 'active' : ''}" onclick="currentSlide(${status.index + 1})"></span>
-                    </c:forEach>
+                <div class="stage-controls">
+                    <button type="button" class="stage-btn" onclick="changeSlide(-1)" aria-label="Previous slide"><i class="fas fa-arrow-left"></i></button>
+                    <span class="stage-count" id="stageCount">01</span>
+                    <button type="button" class="stage-btn" onclick="changeSlide(1)" aria-label="Next slide"><i class="fas fa-arrow-right"></i></button>
                 </div>
             </c:if>
         </section>
@@ -50,25 +50,17 @@
         <section class="services-preview">
             <p class="kicker">The practice</p>
             <h3>Service domains</h3>
-            <div class="services-grid">
+            <div class="services-grid ledger">
                 <c:forEach var="domain" items="${domains}" varStatus="status">
                     <c:if test="${status.index < 4}">
-                        <article class="atelier-card" onclick="window.location.href='${pageContext.request.contextPath}/services/view-services?domainId=${domain.domainId}&domainName=${domain.name}'">
-                            <div class="atelier-media">
-                                <c:if test="${not empty domain.iconUrl}">
-                                    <img src="${domain.iconUrl}" alt="${domain.name}">
-                                </c:if>
-                                <c:if test="${empty domain.iconUrl}">
-                                    <div class="atelier-placeholder"><i class="fas fa-home"></i></div>
-                                </c:if>
-                            </div>
-                            <div class="atelier-body">
-                                <p class="kicker"><i class="fas fa-list"></i> ${domain.serviceCount} services</p>
+                        <a class="ledger-row" href="${pageContext.request.contextPath}/services/view-services?domainId=${domain.domainId}&domainName=${domain.name}">
+                            <span class="ledger-no">0${status.index + 1}</span>
+                            <span class="ledger-copy">
                                 <h4>${domain.name}</h4>
                                 <p>${domain.description}</p>
-                                <span class="text-link"><i class="fas fa-arrow-right"></i> Explore</span>
-                            </div>
-                        </article>
+                            </span>
+                            <span class="ledger-go"><i class="fas fa-arrow-right"></i> ${domain.serviceCount}</span>
+                        </a>
                     </c:if>
                 </c:forEach>
             </div>
@@ -80,26 +72,26 @@
         <section class="projects-preview">
             <p class="kicker">Selected work</p>
             <h3>Recent projects</h3>
-            <div class="projects-grid">
+            <div class="projects-grid ledger">
                 <c:forEach var="project" items="${recentProjects}" varStatus="status">
                     <c:if test="${status.index < 3}">
-                        <article class="atelier-card">
-                            <div class="atelier-media">
+                        <a class="ledger-row with-thumb" href="${pageContext.request.contextPath}/projects.jsp">
+                            <span class="ledger-thumb">
                                 <c:if test="${not empty project.thumbnailUrl}">
-                                    <img src="${project.thumbnailUrl}" alt="${project.title}">
+                                    <img src="${project.thumbnailUrl}" alt="">
                                 </c:if>
                                 <c:if test="${empty project.thumbnailUrl}">
-                                    <div class="atelier-placeholder"><i class="fas fa-building"></i></div>
+                                    <i class="fas fa-building"></i>
                                 </c:if>
-                            </div>
-                            <div class="atelier-body">
+                            </span>
+                            <span class="ledger-copy">
                                 <h4>${project.title}</h4>
                                 <p>${project.shortDescription}</p>
-                                <c:if test="${not empty project.location}">
-                                    <p class="meta"><i class="fas fa-map-marker-alt"></i> ${project.location}</p>
-                                </c:if>
-                            </div>
-                        </article>
+                            </span>
+                            <span class="ledger-place">
+                                <c:if test="${not empty project.location}"><i class="fas fa-map-marker-alt"></i> ${project.location}</c:if>
+                            </span>
+                        </a>
                     </c:if>
                 </c:forEach>
             </div>
@@ -110,16 +102,17 @@
 
     <script>
         let currentSlideIndex = 0;
-        const slides = document.querySelectorAll('.hero-slide');
-        const dots = document.querySelectorAll('.dot');
+        const slides = document.querySelectorAll('.stage-panel');
+        const counter = document.getElementById('stageCount');
         
         function showSlide(index) {
             slides.forEach(slide => slide.classList.remove('active'));
-            dots.forEach(dot => dot.classList.remove('active'));
-            
             if (slides[index]) {
                 slides[index].classList.add('active');
-                if (dots[index]) dots[index].classList.add('active');
+            }
+            if (counter) {
+                var n = index + 1;
+                counter.textContent = (n < 10 ? '0' : '') + n;
             }
         }
         
@@ -135,10 +128,9 @@
             showSlide(currentSlideIndex);
         }
         
-        // Auto-advance carousel
-        setInterval(() => {
-            changeSlide(1);
-        }, 4000);
+        if (slides.length > 1) {
+            setInterval(function () { changeSlide(1); }, 6000);
+        }
         
     </script>
 </body>

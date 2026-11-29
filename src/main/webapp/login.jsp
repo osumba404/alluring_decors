@@ -13,7 +13,12 @@
 <body>
     <jsp:include page="includes/navbar.jsp" />
 
-    <main class="auth-container">
+    <main class="auth-split">
+        <aside class="auth-aside">
+            <span class="mast-mark">AD</span>
+            <h1>Alluring <em>Decors</em></h1>
+            <p>Sign in to the studio account that holds your requests.</p>
+        </aside>
         <div class="auth-form">
             <h2>Login</h2>
             

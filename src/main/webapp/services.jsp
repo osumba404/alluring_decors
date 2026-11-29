@@ -34,32 +34,21 @@
                     <input type="text" id="domainSearch" class="studio-search" placeholder="Search domains" onkeyup="searchDomains()">
                 </div>
                 
+                <div class="ledger">
                 <c:forEach var="domain" items="${domains}" varStatus="status">
-                    <article class="domain-section domain-feature ${status.index % 2 == 1 ? 'flip' : ''}">
-                        <div class="domain-media">
-                            <c:if test="${not empty domain.iconUrl}">
-                                <img src="${domain.iconUrl}" alt="${domain.name}">
-                            </c:if>
-                            <c:if test="${empty domain.iconUrl}">
-                                <div class="domain-placeholder"><i class="fas fa-home"></i></div>
-                            </c:if>
-                        </div>
-                        <div class="domain-copy">
-                            <p class="kicker"><i class="fas fa-list"></i> ${domain.serviceCount} services</p>
+                    <article class="domain-section ledger-row">
+                        <span class="ledger-no">0${status.index + 1}</span>
+                        <div class="ledger-copy">
                             <h4>${domain.name}</h4>
                             <p class="domain-blurb">${domain.description}</p>
-                            <button class="btn view-services-btn" onclick="viewServices(${domain.domainId}, '${domain.name}')">
-                                <i class="fas fa-arrow-right"></i> View services
-                            </button>
                         </div>
+                        <button type="button" class="ledger-go" onclick="viewServices(${domain.domainId}, '${domain.name}')">
+                            <i class="fas fa-arrow-right"></i> ${domain.serviceCount}
+                        </button>
                     </article>
                 </c:forEach>
-                
-                <div class="atelier-card" style="padding: 2rem; margin-top: 1rem;">
-                    <h4>More than one domain</h4>
-                    <p>A project can draw on several domains. Sign in to review the requests already on your account.</p>
-                    <a class="btn" href="${pageContext.request.contextPath}/login.jsp"><i class="fas fa-folder-open"></i> View my requests</a>
                 </div>
+                <p style="margin-top: 1.75rem;">A project can draw on several domains. <a href="${pageContext.request.contextPath}/login.jsp">Sign in to review your requests.</a></p>
             </div>
         </section>
         
@@ -78,7 +67,7 @@
                     const domainDesc = blurb ? blurb.textContent.toLowerCase() : '';
                     
                     if (domainName.includes(searchTerm) || domainDesc.includes(searchTerm)) {
-                        section.style.display = 'grid';
+                        section.style.display = '';
                     } else {
                         section.style.display = 'none';
                     }
@@ -105,16 +94,6 @@
         </script>
         
         <style>
-            .view-services-btn:hover {
-                transform: translateY(-3px);
-                box-shadow: var(--shadow-heavy);
-            }
-            
-            .domain-section:hover {
-                transform: translateY(-5px);
-                box-shadow: var(--shadow-medium);
-            }
-            
             #domainSearch:focus {
                 border-color: var(--accent);
                 box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
