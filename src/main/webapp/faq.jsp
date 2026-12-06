@@ -52,7 +52,7 @@
                 </c:when>
                 <c:otherwise>
                     <div style="text-align: center; padding: 4rem 2rem; background: white; border-radius: 20px; box-shadow: var(--shadow-lg);">
-                        <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: white; font-size: 2rem;">
+                        <div style="width: 64px; height: 64px; background: #111111; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: #D4AF37; font-size: 1.5rem;">
                             <i class="fas fa-question-circle"></i>
                         </div>
                         <h3 style="color: var(--primary); margin-bottom: 1rem;">No FAQs available at the moment</h3>
@@ -63,7 +63,7 @@
             </c:choose>
 
             <div class="slide-up" style="margin-top: 4rem; text-align: center; padding: 3rem; background: white; border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-light);">
-                <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: white; font-size: 2rem;">
+                <div style="width: 64px; height: 64px; background: #111111; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: #D4AF37; font-size: 1.5rem;">
                     <i class="fas fa-headset"></i>
                 </div>
                 <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.8rem;">Still Have Questions?</h3>

@@ -50,5 +50,5 @@
     })();
 </script>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/motion.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/shell.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/shell.css?v=2">
 <script src="${pageContext.request.contextPath}/js/motion.js" defer></script>

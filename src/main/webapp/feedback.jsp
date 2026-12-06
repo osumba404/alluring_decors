@@ -97,21 +97,21 @@
                 <h3 style="color: var(--primary); margin-bottom: 2rem; font-size: 1.8rem;">Other Ways to Reach Us</h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
                     <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                        <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <div style="width: 52px; height: 52px; background: #111111; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #D4AF37; font-size: 1.2rem;">
                             <i class="fas fa-phone"></i>
                         </div>
                         <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Call Us</h4>
-                        <p style="color: var(--text-light);">Direct phone support<br><strong style="color: var(--primary);">+254 700 000 000</strong></p>
+                        <p style="color: var(--text-light);">Direct phone support<br><strong style="color: var(--primary);">+254 711 440 218</strong></p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                        <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <div style="width: 52px; height: 52px; background: #111111; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #D4AF37; font-size: 1.2rem;">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Email Us</h4>
-                        <p style="color: var(--text-light);">Quick email response<br><strong style="color: var(--primary);">info@alluringdecors.com</strong></p>
+                        <p style="color: var(--text-light);">Quick email response<br><strong style="color: var(--primary);">studio@alluringdecors.co.ke</strong></p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 16px; transition: all var(--transition-normal);">
-                        <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <div style="width: 52px; height: 52px; background: #111111; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #D4AF37; font-size: 1.2rem;">
                             <i class="fas fa-clock"></i>
                         </div>
                         <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Business Hours</h4>
