@@ -75,7 +75,7 @@
             <div class="projects-grid ledger">
                 <c:forEach var="project" items="${recentProjects}" varStatus="status">
                     <c:if test="${status.index < 3}">
-                        <a class="ledger-row with-thumb" href="${pageContext.request.contextPath}/projects.jsp">
+                        <a class="ledger-row with-thumb" href="${pageContext.request.contextPath}/project.jsp?id=${project.projectId}">
                             <span class="ledger-thumb">
                                 <c:if test="${not empty project.thumbnailUrl}">
                                     <img src="${project.thumbnailUrl}" alt="">

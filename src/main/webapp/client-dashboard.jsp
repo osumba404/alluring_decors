@@ -51,7 +51,7 @@
                     <p><i class="fas fa-calendar"></i> Member since ${sessionScope.user.registrationDate != null ? sessionScope.user.registrationDate : 'Recently'}</p>
                 </div>
             </div>
-            <button class="btn btn-secondary" onclick="openEditProfile()">Edit Profile</button>
+            <button class="btn btn-secondary" onclick="location.href='${pageContext.request.contextPath}/client/profile.jsp'">Edit Profile</button>
         </div>
     </div>
 
@@ -99,11 +99,13 @@
                     <h2><i class="fas fa-list-alt"></i> Service Requests</h2>
                     <div class="panel-actions">
                         <select id="statusFilter" onchange="filterRequests()">
-                            <option value="all">All Status</option>
-                            <option value="pending">Pending</option>
+                            <option value="all">All</option>
+                            <option value="request received">Request received</option>
                             <option value="accepted">Accepted</option>
-                            <option value="ongoing">Ongoing</option>
-                            <option value="completed">Completed</option>
+                            <option value="payment received">Payment received</option>
+                            <option value="service began">Service began</option>
+                            <option value="service completed">Completed</option>
+                            <option value="rejected">Rejected</option>
                         </select>
                     </div>
                 </div>
@@ -127,10 +129,9 @@
                                         </c:if>
                                     </div>
                                     <div class="request-actions">
-                                        <button class="btn-sm btn-outline" onclick="viewRequest(${request.requestId})">View Details</button>
-                                        <c:if test="${request.statusName == 'Pending'}">
-                                            <button class="btn-sm btn-warning" onclick="editRequest(${request.requestId})">Edit</button>
-                                            <button class="btn-sm btn-danger" onclick="cancelRequest(${request.requestId})">Cancel</button>
+                                        <a class="btn-sm btn-outline" href="${pageContext.request.contextPath}/client/request.jsp?id=${request.requestId}">View Details</a>
+                                        <c:if test="${request.statusId == 1}">
+                                            <a class="btn-sm btn-warning" href="${pageContext.request.contextPath}/client/request-edit.jsp?id=${request.requestId}">Edit</a>
                                         </c:if>
                                     </div>
                                 </div>
@@ -169,7 +170,7 @@
                             <strong class="text-danger">KES ${balanceDue != null ? balanceDue : '0.00'}</strong>
                         </div>
                     </div>
-                    <button class="btn btn-outline btn-full" onclick="viewBilling()">View All Bills</button>
+                    <a class="btn btn-outline btn-full" href="${pageContext.request.contextPath}/client/bills.jsp">View All Bills</a>
                 </div>
 
                 <!-- Quick Actions -->
@@ -182,11 +183,11 @@
                             <i class="fas fa-plus-circle"></i>
                             <span>Request New Service</span>
                         </a>
-                        <a href="#" onclick="viewProjects()" class="action-item">
+                        <a href="${pageContext.request.contextPath}/projects.jsp" class="action-item">
                             <i class="fas fa-images"></i>
-                            <span>View My Projects</span>
+                            <span>View projects</span>
                         </a>
-                        <a href="#" onclick="submitFeedback()" class="action-item">
+                        <a href="${pageContext.request.contextPath}/feedback" class="action-item">
                             <i class="fas fa-comment-alt"></i>
                             <span>Submit Feedback</span>
                         </a>
@@ -194,7 +195,7 @@
                             <i class="fas fa-headset"></i>
                             <span>Contact Support</span>
                         </a>
-                        <a href="#" onclick="viewFAQs()" class="action-item">
+                        <a href="${pageContext.request.contextPath}/faq" class="action-item">
                             <i class="fas fa-question-circle"></i>
                             <span>View FAQs</span>
                         </a>

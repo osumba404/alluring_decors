@@ -15,64 +15,43 @@ function filterRequests() {
 }
 
 function viewRequest(requestId) {
-    // Open request details modal or navigate to details page
-    window.location.href = `request-details?id=${requestId}`;
+    var base = window.studio ? window.studio.request : 'request.jsp?id=';
+    window.location.href = base + requestId;
 }
 
 function editRequest(requestId) {
-    // Navigate to edit request page
-    window.location.href = `edit-request?id=${requestId}`;
+    window.location.href = (window.studio ? window.studio.edit : 'request-edit.jsp?id=') + requestId;
 }
 
 function cancelRequest(requestId) {
-    if (confirm('Are you sure you want to cancel this request?')) {
-        // Send cancel request
-        fetch(`cancel-request?id=${requestId}`, {
-            method: 'POST'
-        }).then(response => {
-            if (response.ok) {
-                location.reload();
-            } else {
-                alert('Failed to cancel request');
-            }
-        });
-    }
+    if (!confirm('Cancel this request?')) return;
+    var form = document.createElement('form');
+    form.method = 'post';
+    form.action = 'request-edit.jsp';
+    form.innerHTML = '<input name="id" value="' + requestId + '"><input name="action" value="cancel">';
+    document.body.appendChild(form);
+    form.submit();
 }
 
 function openEditProfile() {
-    // Open edit profile modal or navigate to profile page
-    window.location.href = 'edit-profile';
+    window.location.href = window.studio ? window.studio.profile : 'profile.jsp';
 }
 
 function viewBilling() {
-    // Navigate to billing page
-    window.location.href = 'billing';
+    window.location.href = window.studio ? window.studio.bills : 'bills.jsp';
 }
 
 function viewProjects() {
-    // Navigate to projects page
-    window.location.href = 'my-projects';
+    window.location.href = window.studio ? window.studio.projects : '../projects.jsp';
 }
 
 function submitFeedback() {
-    // Open feedback modal or navigate to feedback page
-    window.location.href = 'feedback';
+    window.location.href = window.studio ? window.studio.feedback : '../feedback';
 }
 
 function viewFAQs() {
-    // Navigate to FAQs page
-    window.location.href = 'faqs';
+    window.location.href = window.studio ? window.studio.faq : '../faq';
 }
-
-// Auto-refresh notifications every 30 seconds
-setInterval(() => {
-    fetch('notifications-api')
-        .then(response => response.json())
-        .then(data => {
-            updateNotifications(data);
-        })
-        .catch(error => console.log('Notification update failed'));
-}, 30000);
 
 function updateNotifications(notifications) {
     const container = document.querySelector('.notifications-list');

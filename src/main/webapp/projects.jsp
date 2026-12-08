@@ -7,8 +7,10 @@
     ProjectBean projectBean = new ProjectBean();
     List<Project> ongoingProjects = projectBean.getProjectsByCategory("ongoing");
     List<Project> accomplishedProjects = projectBean.getProjectsByCategory("accomplished");
+    List<Project> upcomingProjects = projectBean.getProjectsByCategory("upcoming");
     request.setAttribute("ongoingProjects", ongoingProjects);
     request.setAttribute("accomplishedProjects", accomplishedProjects);
+    request.setAttribute("upcomingProjects", upcomingProjects);
 %>
 <!DOCTYPE html>
 <html>
@@ -36,9 +38,48 @@
         <!-- Project Filters -->
         <div class="filter-bar">
             <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+            <button type="button" class="filter-btn" onclick="filterProjects('upcoming', this)">Ahead</button>
             <button type="button" class="filter-btn" onclick="filterProjects('ongoing', this)">Ongoing</button>
             <button type="button" class="filter-btn" onclick="filterProjects('accomplished', this)">Completed</button>
         </div>
+
+        <section class="project-section" data-category="upcoming" style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
+            <p class="kicker"><i class="fas fa-hourglass-half"></i> Ahead</p>
+            <h2>Upcoming projects</h2>
+            <c:choose>
+                <c:when test="${not empty upcomingProjects}">
+                    <div class="portfolio-grid ledger">
+                    <c:forEach var="project" items="${upcomingProjects}">
+                        <article class="ledger-row with-thumb">
+                            <span class="ledger-thumb">
+                                <c:choose>
+                                    <c:when test="${project.thumbnailUrl != null && !empty project.thumbnailUrl}">
+                                        <img src="${project.thumbnailUrl}" alt="">
+                                    </c:when>
+                                    <c:otherwise>
+                                        <i class="fas fa-building"></i>
+                                    </c:otherwise>
+                                </c:choose>
+                            </span>
+                            <div class="ledger-copy">
+                                <p class="kicker"><i class="fas fa-hourglass-half"></i> Ahead</p>
+                                <h4>${project.title}</h4>
+                                <p>${project.shortDescription}</p>
+                                <p class="meta"><i class="fas fa-user"></i> ${project.clientName} <i class="fas fa-map-marker-alt"></i> ${project.location}</p>
+                            </div>
+                            <a class="ledger-go" href="${pageContext.request.contextPath}/project.jsp?id=${project.projectId}">Details</a>
+                        </article>
+                    </c:forEach>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <article class="atelier-card" style="padding: 2.5rem;">
+                        <h4>Nothing scheduled ahead</h4>
+                        <p>Work that has not started yet will be listed here.</p>
+                    </article>
+                </c:otherwise>
+            </c:choose>
+        </section>
 
         <!-- Ongoing Projects -->
         <section class="project-section" data-category="ongoing" style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
@@ -66,7 +107,7 @@
                                 <p>${project.shortDescription}</p>
                                 <p class="meta"><i class="fas fa-user"></i> ${project.clientName} <i class="fas fa-map-marker-alt"></i> ${project.location}</p>
                             </div>
-                            <button type="button" class="ledger-go" onclick="viewProjectDetails(${project.projectId})">Details</button>
+                            <a class="ledger-go" href="${pageContext.request.contextPath}/project.jsp?id=${project.projectId}">Details</a>
                         </article>
                     </c:forEach>
                     </div>
@@ -107,7 +148,7 @@
                                 <p>${project.shortDescription}</p>
                                 <p class="meta"><i class="fas fa-user"></i> ${project.clientName} <i class="fas fa-map-marker-alt"></i> ${project.location}</p>
                             </div>
-                            <button type="button" class="ledger-go" onclick="viewProjectDetails(${project.projectId})">Details</button>
+                            <a class="ledger-go" href="${pageContext.request.contextPath}/project.jsp?id=${project.projectId}">Details</a>
                         </article>
                     </c:forEach>
                     </div>
@@ -142,12 +183,6 @@
                     section.style.display = 'none';
                 }
             });
-        }
-        
-        // View project details
-        function viewProjectDetails(projectId) {
-            // For now, just show an alert. In a real app, this would navigate to a detail page
-            alert('Project details functionality coming soon!');
         }
         
         // Add hover effects to project cards

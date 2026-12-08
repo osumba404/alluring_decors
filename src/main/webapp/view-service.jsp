@@ -85,8 +85,7 @@
                 </c:when>
                 <c:otherwise>
                     // Redirect to login page
-                    alert('Please login to request services');
-                    window.location.href = '${pageContext.request.contextPath}/login.jsp';
+                    window.location.href = '${pageContext.request.contextPath}/login.jsp?returnUrl=' + encodeURIComponent(window.location.pathname + window.location.search);
                 </c:otherwise>
             </c:choose>
         }
