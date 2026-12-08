@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/navbar-override.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-sidebar.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-scale-new.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-desk.css?v=4">
     <style>
         /* Modern Modal Styles */
         .modal {
@@ -286,185 +287,166 @@
     </style>
 </head>
 <body class="admin-page">
-    <jsp:include page="includes/navbar.jsp" />
-
-    <div class="admin-layout">
+    <div class="desk">
         <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h3 class="sidebar-title">Admin Panel</h3>
-                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="desk-brand">
+                <span class="desk-mark"><i class="fas fa-drafting-compass"></i></span>
+                <span>Alluring</span>
+                <button type="button" onclick="toggleSidebar()" aria-label="Collapse menu"><i class="fas fa-angle-left"></i></button>
             </div>
-            <nav class="sidebar-menu">
+            <nav>
+                <a href="javascript:void(0)" class="sidebar-item desk-home active" onclick="showDeskHome()">
+                    <span class="sidebar-item-icon"><i class="fas fa-th-large"></i></span>
+                    <span class="sidebar-item-text">Overview</span>
+                </a>
+                <p class="desk-label">Studio</p>
                 <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('users')">
                     <span class="sidebar-item-icon"><i class="fas fa-users"></i></span>
-                    <span class="sidebar-item-text">Manage Users</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('projects')">
-                    <span class="sidebar-item-icon"><i class="fas fa-project-diagram"></i></span>
-                    <span class="sidebar-item-text">Manage Projects</span>
-                </a>
-
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('domains')">
-                    <span class="sidebar-item-icon"><i class="fas fa-tags"></i></span>
-                    <span class="sidebar-item-text">Manage Domains</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('services')">
-                    <span class="sidebar-item-icon"><i class="fas fa-cogs"></i></span>
-                    <span class="sidebar-item-text">Manage Services</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('content')">
-                    <span class="sidebar-item-icon"><i class="fas fa-edit"></i></span>
-                    <span class="sidebar-item-text">Edit Content</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('contacts')">
-                    <span class="sidebar-item-icon"><i class="fas fa-phone"></i></span>
-                    <span class="sidebar-item-text">Manage Contacts</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('feedback')">
-                    <span class="sidebar-item-icon"><i class="fas fa-comments"></i></span>
-                    <span class="sidebar-item-text">View Feedback</span>
-                </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('faqs')">
-                    <span class="sidebar-item-icon"><i class="fas fa-question-circle"></i></span>
-                    <span class="sidebar-item-text">Manage FAQs</span>
+                    <span class="sidebar-item-text">Users</span>
                 </a>
                 <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('requests')">
                     <span class="sidebar-item-icon"><i class="fas fa-envelope"></i></span>
-                    <span class="sidebar-item-text">Service Requests</span>
+                    <span class="sidebar-item-text">Requests</span>
                 </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('bills')">
-                    <span class="sidebar-item-icon"><i class="fas fa-file-invoice"></i></span>
-                    <span class="sidebar-item-text">Bill Details</span>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('projects')">
+                    <span class="sidebar-item-icon"><i class="fas fa-project-diagram"></i></span>
+                    <span class="sidebar-item-text">Projects</span>
                 </a>
-                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('payments')">
-                    <span class="sidebar-item-icon"><i class="fas fa-credit-card"></i></span>
-                    <span class="sidebar-item-text">Payment Details</span>
+                <p class="desk-label">Catalogue</p>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('domains')">
+                    <span class="sidebar-item-icon"><i class="fas fa-tags"></i></span>
+                    <span class="sidebar-item-text">Domains</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('services')">
+                    <span class="sidebar-item-icon"><i class="fas fa-cogs"></i></span>
+                    <span class="sidebar-item-text">Services</span>
                 </a>
                 <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('heroes')">
                     <span class="sidebar-item-icon"><i class="fas fa-images"></i></span>
-                    <span class="sidebar-item-text">Hero Carousel</span>
+                    <span class="sidebar-item-text">Hero slides</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('content')">
+                    <span class="sidebar-item-icon"><i class="fas fa-edit"></i></span>
+                    <span class="sidebar-item-text">Page copy</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('faqs')">
+                    <span class="sidebar-item-icon"><i class="fas fa-question-circle"></i></span>
+                    <span class="sidebar-item-text">Questions</span>
+                </a>
+                <p class="desk-label">Desk</p>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('contacts')">
+                    <span class="sidebar-item-icon"><i class="fas fa-phone"></i></span>
+                    <span class="sidebar-item-text">Contact</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('feedback')">
+                    <span class="sidebar-item-icon"><i class="fas fa-comments"></i></span>
+                    <span class="sidebar-item-text">Feedback</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('bills')">
+                    <span class="sidebar-item-icon"><i class="fas fa-file-invoice"></i></span>
+                    <span class="sidebar-item-text">Bills</span>
+                </a>
+                <a href="javascript:void(0)" class="sidebar-item" onclick="loadContent('payments')">
+                    <span class="sidebar-item-icon"><i class="fas fa-credit-card"></i></span>
+                    <span class="sidebar-item-text">Payments</span>
                 </a>
             </nav>
         </aside>
-        
-        <main class="main-content" id="mainContent">
-            <div class="dashboard-header">
-                <h1 class="dashboard-title">Admin Dashboard</h1>
-                <p class="dashboard-subtitle">Select an option from the menu to get started</p>
-            </div>
-            
-            <div class="admin-grid">
-                <div class="admin-card" onclick="loadContent('users')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-users" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Users</h4>
-                    </div>
-                    <p>View, edit, and delete registered users</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('projects')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-project-diagram" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Projects</h4>
-                    </div>
-                    <p>Add, edit, and delete projects</p>
-                </div>
 
-                <div class="admin-card" onclick="loadContent('domains')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-tags" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Domains</h4>
-                    </div>
-                    <p>Configure service domains and categories</p>
+        <div class="desk-main">
+            <header class="desk-top">
+                <div class="desk-search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input id="deskSearch" class="desk-search" type="search" placeholder="Search" oninput="filterDesk(this.value)">
                 </div>
-                <div class="admin-card" onclick="loadContent('services')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-cogs" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Services</h4>
+                <div class="desk-tools">
+                    <a class="desk-tool" href="${pageContext.request.contextPath}/home" title="Public site"><i class="fas fa-globe"></i></a>
+                    <a class="desk-tool" href="${pageContext.request.contextPath}/logout" title="Log out"><i class="fas fa-sign-out-alt"></i></a>
+                    <div class="desk-user">
+                        <span class="desk-avatar"><i class="fas fa-user"></i></span>
+                        <span>
+                            <strong>${sessionScope.user.fullName}</strong>
+                            <small>Studio desk</small>
+                        </span>
                     </div>
-                    <p>Configure services, pricing, and models</p>
                 </div>
-                <div class="admin-card" onclick="loadContent('content')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-edit" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Content</h4>
+            </header>
+        <main class="main-content" id="mainContent">
+            <%
+                int deskClients = 0, deskProjects = 0, deskRequests = 0, deskBills = 0, deskNotes = 0;
+                try { deskClients = new com.alluringdecors.bean.UserBean().getAllUsers().size(); } catch (Exception ignored) {}
+                try {
+                    com.alluringdecors.bean.ProjectBean deskProjectsBean = new com.alluringdecors.bean.ProjectBean();
+                    deskProjects = deskProjectsBean.getProjectsByCategory("ongoing").size()
+                        + deskProjectsBean.getProjectsByCategory("accomplished").size()
+                        + deskProjectsBean.getProjectsByCategory("upcoming").size();
+                } catch (Exception ignored) {}
+                try { deskRequests = new com.alluringdecors.bean.ServiceRequestBean().getAllRequests().size(); } catch (Exception ignored) {}
+                try { deskBills = new com.alluringdecors.bean.BillBean().getAllBills().size(); } catch (Exception ignored) {}
+                try { deskNotes = new com.alluringdecors.bean.FeedbackBean().getAllFeedback().size(); } catch (Exception ignored) {}
+                int deskMax = Math.max(1, Math.max(deskClients, Math.max(deskProjects, Math.max(deskRequests, Math.max(deskBills, deskNotes)))));
+                int hClients = Math.max(14, deskClients * 140 / deskMax);
+                int hProjects = Math.max(14, deskProjects * 140 / deskMax);
+                int hRequests = Math.max(14, deskRequests * 140 / deskMax);
+                int hBills = Math.max(14, deskBills * 140 / deskMax);
+                int hNotes = Math.max(14, deskNotes * 140 / deskMax);
+                int deskSum = Math.max(1, deskClients + deskProjects + deskRequests);
+                int sliceA = deskClients * 100 / deskSum;
+                int sliceB = deskProjects * 100 / deskSum;
+                int sliceC = 100 - sliceA - sliceB;
+            %>
+            <div class="desk-grid">
+                <section class="desk-card">
+                    <div class="desk-card-head">
+                        <h2>Studio ledger</h2>
                     </div>
-                    <p>Update home page content and about us section</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('contacts')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-phone" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Contacts</h4>
+                    <div class="desk-bars">
+                        <div class="desk-bar"><span style="height:<%= hClients %>px"></span><small>Clients</small></div>
+                        <div class="desk-bar"><span style="height:<%= hProjects %>px"></span><small>Projects</small></div>
+                        <div class="desk-bar"><span style="height:<%= hRequests %>px"></span><small>Requests</small></div>
+                        <div class="desk-bar"><span style="height:<%= hBills %>px"></span><small>Bills</small></div>
+                        <div class="desk-bar"><span style="height:<%= hNotes %>px"></span><small>Notes</small></div>
                     </div>
-                    <p>Update contact information and addresses</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('feedback')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-comments" style="color: #111111; font-size: 1.5rem;"></i>
+                </section>
+                <section class="desk-card">
+                    <div class="desk-card-head"><h2>Mix</h2></div>
+                    <div class="desk-donut-wrap">
+                        <div class="desk-donut" style="background: conic-gradient(#d4af37 0 <%= sliceA %>%, #111111 <%= sliceA %>% <%= sliceA + sliceB %>%, #8a837a <%= sliceA + sliceB %>% 100%)">
+                            <i><%= deskClients + deskProjects + deskRequests %><br>on file</i>
                         </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Feedback</h4>
+                        <ul class="desk-legend">
+                            <li><b style="background:#d4af37"></b>Clients <%= deskClients %></li>
+                            <li><b style="background:#111111"></b>Projects <%= deskProjects %></li>
+                            <li><b style="background:#8a837a"></b>Requests <%= deskRequests %></li>
+                        </ul>
                     </div>
-                    <p>Review customer feedback and queries</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('faqs')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-question-circle" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">FAQs</h4>
-                    </div>
-                    <p>Add, edit, and delete frequently asked questions</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('requests')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-envelope" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Service Requests</h4>
-                    </div>
-                    <p>View and manage customer service requests</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('bills')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-file-invoice" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Bill Details</h4>
-                    </div>
-                    <p>Manage bills based on service requests and area</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('payments')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-credit-card" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Payment Details</h4>
-                    </div>
-                    <p>Track payments, due amounts, and balance details</p>
-                </div>
-                <div class="admin-card" onclick="loadContent('heroes')" style="cursor: pointer;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: #D4AF37; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-images" style="color: #111111; font-size: 1.5rem;"></i>
-                        </div>
-                        <h4 style="margin: 0; color: #111111; font-size: 1.3rem;">Hero Carousel</h4>
-                    </div>
-                    <p>Manage home page hero slides and carousel</p>
-                </div>
+                </section>
             </div>
+            <div class="desk-stats">
+                <article class="desk-stat" onclick="loadContent('users')">
+                    <div class="desk-stat-top"><span>Clients</span><i class="fas fa-users"></i></div>
+                    <strong><%= deskClients %></strong>
+                    <em>Accounts on the books</em>
+                </article>
+                <article class="desk-stat" onclick="loadContent('projects')">
+                    <div class="desk-stat-top"><span>Projects</span><i class="fas fa-project-diagram"></i></div>
+                    <strong><%= deskProjects %></strong>
+                    <em>Ahead, in progress, finished</em>
+                </article>
+                <article class="desk-stat" onclick="loadContent('requests')">
+                    <div class="desk-stat-top"><span>Requests</span><i class="fas fa-envelope"></i></div>
+                    <strong><%= deskRequests %></strong>
+                    <em>Open service requests</em>
+                </article>
+                <article class="desk-stat" onclick="loadContent('bills')">
+                    <div class="desk-stat-top"><span>Bills</span><i class="fas fa-file-invoice"></i></div>
+                    <strong><%= deskBills %></strong>
+                    <em>Invoices written</em>
+                </article>
+            </div>
+            <p class="desk-copy">Alluring Decors studio desk</p>
         </main>
+        </div>
     </div>
 
     <!-- Enhanced Modal for forms -->
@@ -479,8 +461,38 @@
     </div>
 
     <script>
+        var deskHomeHtml = document.getElementById('mainContent').innerHTML;
+
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function filterDesk(query) {
+            var q = (query || '').toLowerCase();
+            document.querySelectorAll('.sidebar-item').forEach(function(item) {
+                item.style.display = item.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+            });
+        }
+
+        function fitDeskTables(root) {
+            if (!root) return;
+            root.querySelectorAll('.admin-table').forEach(function(table) {
+                if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+                var wrap = document.createElement('div');
+                wrap.className = 'table-scroll';
+                table.parentNode.insertBefore(wrap, table);
+                wrap.appendChild(table);
+            });
+        }
+
+        function showDeskHome() {
+            localStorage.removeItem('adminCurrentSection');
+            document.querySelectorAll('.sidebar-item').forEach(function(item) {
+                item.classList.remove('active');
+            });
+            var home = document.querySelector('.desk-home');
+            if (home) home.classList.add('active');
+            document.getElementById('mainContent').innerHTML = deskHomeHtml;
         }
         
         function loadContent(section) {
@@ -493,26 +505,19 @@
             document.querySelectorAll('.sidebar-item').forEach(item => {
                 item.classList.remove('active');
             });
-            
-            // Find and activate the correct menu item
-            if (event && event.target) {
-                event.target.closest('.sidebar-item').classList.add('active');
-            } else {
-                // For programmatic calls, find the menu item by section name
-                const menuItems = document.querySelectorAll('.sidebar-item');
-                menuItems.forEach(item => {
-                    const onclick = item.getAttribute('onclick');
-                    if (onclick && onclick.includes("'" + section + "'")) {
-                        item.classList.add('active');
-                    }
-                });
-            }
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                const onclick = item.getAttribute('onclick');
+                if (onclick && onclick.includes("'" + section + "'")) {
+                    item.classList.add('active');
+                }
+            });
             
             // Load content based on section
             fetch('/alluring-decors/admin/' + section + '?ajax=true')
                 .then(response => response.text())
                 .then(html => {
                     mainContent.innerHTML = html;
+                    fitDeskTables(mainContent);
                 })
                 .catch(error => {
                     mainContent.innerHTML = `
@@ -1323,7 +1328,7 @@
                 .then(response => response.text())
                 .then(html => {
                     mainContent.innerHTML = html;
-                    console.log('Content loaded for section:', section); // Debug log
+                    fitDeskTables(mainContent);
                 })
                 .catch(error => {
                     console.error('Error loading content:', error);
